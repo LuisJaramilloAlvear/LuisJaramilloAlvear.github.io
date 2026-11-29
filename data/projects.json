@@ -1,18 +1,60 @@
 [
   {
-    "title": "Lector Data Matrix (Android)",
-    "description": "Escaneo de códigos Data Matrix para consulta en tiempo real a WMS, validando productos y fechas de vencimiento de manera rápida y confiable.",
-    "image": "assets/img/LectorData/portada.webp",
+    "title": "ConsultaOB – PWA para Oracle WMS",
+    "description": "PWA que lleva al dispositivo RF información de LPN que la pantalla estándar de Oracle WMS no mostraba como la operación necesitaba. Consulta un LPN (estado, centro, auditoría, artículos, peso y volumen) y lista los LPN EMPACADOS con AUDITORÍA PENDIENTE, consumiendo directamente las APIs REST de Oracle WMS (lgfapi v10), sin modificar el sistema principal. Se actualiza de forma centralizada mediante Service Worker: un solo despliegue en el servidor y todos los RF reciben la nueva versión, sin APK ni MDM. Junto a ella desarrollé CambioClave, una segunda PWA para que los usuarios cambien su contraseña de WMS desde el RF.",
+    "image": "assets/img/ConsultaOB/portada.webp",
     "technologies": [
-      "Android",
-      "Jetpack Compose",
+      "PWA",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "PHP",
+      "Service Worker",
       "API REST",
-      "WMS",
-      "SQL",
-      "PHP"
+      "Oracle WMS (lgfapi v10)"
     ],
     "demoUrl": "",
     "images": [
+      "assets/img/ConsultaOB/portada.webp",
+      "assets/img/ConsultaOB/actualizacion.webp",
+      "assets/img/ConsultaOB/android-vs-pwa.webp"
+    ],
+    "video": ""
+  },
+  {
+    "title": "Tableros KPI en tiempo real",
+    "description": "Tableros de control con indicadores operativos alimentados en tiempo real desde las APIs del WMS, a través de un servidor local de la empresa. Visibilidad inmediata de la operación para decidir en el momento, no al día siguiente.",
+    "image": "assets/img/KPI/portada.webp",
+    "technologies": [
+      "APIs WMS",
+      "Backend",
+      "Servidor local",
+      "SQL",
+      "Dashboards",
+      "KPI"
+    ],
+    "demoUrl": "",
+    "images": [],
+    "video": ""
+  },
+  {
+    "title": "Lector Data Matrix + API intermedia",
+    "description": "Escanea códigos Data Matrix y entrega al instante la información del producto: si maneja lote, su vida útil y cuánto falta para el vencimiento. Se apoya en una API intermedia desacoplada de Oracle WMS que replica y normaliza los datos en una base local (PHP CLI + CRON + MariaDB) y permite consultar por el código de barras del proveedor, algo que el WMS no expone para integraciones. Nació como app Android nativa, donde cada mejora obligaba a compilar, reunir todas las RF, desinstalar la APK anterior e instalar la nueva. Hoy es una PWA: se actualiza de forma centralizada desde el servidor, sin necesidad de MDM.",
+    "image": "assets/img/LectorData/portada.webp",
+    "technologies": [
+      "Android",
+      "PWA",
+      "JavaScript",
+      "PHP",
+      "API REST",
+      "MariaDB",
+      "CRON",
+      "Linux",
+      "Oracle WMS"
+    ],
+    "demoUrl": "",
+    "images": [
+      "assets/img/ApiIntermedia/flujo.webp",
       "assets/img/LectorData/0.webp",
       "assets/img/LectorData/1.webp",
       "assets/img/LectorData/2.webp",
@@ -28,6 +70,20 @@
       "assets/img/LectorData/12.webp",
       "assets/img/LectorData/13.webp"
     ],
+    "video": ""
+  },
+  {
+    "title": "Sesiones en terminales RF (en desarrollo)",
+    "description": "Aplicación para registrar automáticamente qué usuario inicia sesión en cada terminal RF y cuándo, sin interrumpir su trabajo. Entrega trazabilidad de los equipos: quién usa cada terminal, en qué turno y dónde quedó.",
+    "image": "assets/img/SesionesRF/portada.webp",
+    "technologies": [
+      "Android",
+      "RF",
+      "Backend",
+      "Trazabilidad"
+    ],
+    "demoUrl": "",
+    "images": [],
     "video": ""
   },
   {

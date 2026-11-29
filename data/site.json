@@ -44,8 +44,8 @@
     },
     {
       "period": "2025 – Presente",
-      "title": "Backend & Android para Operación",
-      "text": "Desarrollo de sistemas backend y apps Android enfocadas en logística, RF, validación y trazabilidad en tiempo real. Entre ellos, la app de registro de problemas operativos para terminales RF y servicios backend que integran el WMS con otras plataformas, como Power BI, para mejorar la toma de decisiones y la visibilidad de los datos operativos."
+      "title": "Backend, Android y PWA para Operación",
+      "text": "Desarrollo de soluciones conectadas a Oracle WMS para la operación: PWA para dispositivos RF como ConsultaOB (consulta de LPN y auditorías pendientes) y CambioClave, con actualización centralizada sin MDM; una API intermedia que replica datos del WMS en una base local para habilitar consultas que el sistema no expone; tableros KPI en tiempo real conectados a las APIs del WMS; y, actualmente, una solución de trazabilidad de sesiones en terminales RF."
     }
   ],
   "skillsSection": {
