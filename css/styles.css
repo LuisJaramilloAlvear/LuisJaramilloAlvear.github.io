@@ -1822,7 +1822,7 @@ nav a.nav-cta:hover {
 .testimonials-grid {
   margin-top: 2.5rem;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.25rem;
   text-align: left;
 }
@@ -1883,8 +1883,29 @@ a.cert-card:hover {
 }
 
 .cert-link {
-  margin-left: auto;
+  position: absolute;
+  top: 1.1rem;
+  right: 1.2rem;
+  font-size: 0.75rem;
+  font-weight: 600;
   color: #fcd34d;
+  opacity: 0.8;
+}
+
+a.cert-card:hover .cert-link {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.cert-card h3 {
+  padding-right: 5.5rem;
+}
+
+@media (max-width: 760px) {
+  .certs-grid,
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .testimonial {

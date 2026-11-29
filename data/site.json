@@ -143,8 +143,8 @@
     },
     {
       "period": "2024",
-      "title": "Programa ONE Oracle – Alura",
-      "text": "Formación formal en backend, APIs y arquitectura de software. El salto definitivo al desarrollo."
+      "title": "Programa ONE – Oracle Next Education",
+      "text": "Más de 300 horas de formación con Oracle y Alura Latam en Java, Spring Boot, APIs REST y bases de datos. El salto definitivo al desarrollo."
     },
     {
       "period": "2025 – Presente",
@@ -244,6 +244,10 @@
           "core": true
         },
         {
+          "name": "Java / Spring Boot",
+          "core": false
+        },
+        {
           "name": "PHP CLI + CRON",
           "core": false
         },
@@ -252,7 +256,7 @@
           "core": false
         },
         {
-          "name": "MariaDB",
+          "name": "MariaDB / MySQL",
           "core": false
         },
         {
@@ -410,6 +414,10 @@
         {
           "name": "Documentación técnica",
           "core": false
+        },
+        {
+          "name": "Metodologías ágiles",
+          "core": false
         }
       ]
     }
@@ -419,23 +427,37 @@
     "subtitle": "Donde las ideas se convierten en soluciones funcionales."
   },
   "credentialsSection": {
-    "title": "Formación y recomendaciones",
-    "subtitle": "La base formal detrás de la experiencia en terreno."
+    "title": "Formación y certificaciones",
+    "subtitle": "La base formal detrás de la experiencia en terreno. Cada certificado se puede verificar."
   },
   "certifications": [
     {
-      "title": "Oracle Next Education (ONE)",
+      "title": "Oracle Next Education (ONE) – G7",
       "issuer": "Oracle + Alura Latam",
-      "year": "2024",
-      "detail": "Formación en backend, APIs y arquitectura de software.",
-      "url": "https://media.licdn.com/dms/image/v2/D4E2DAQGVOGJa91CmhQ/profile-treasury-document-images_1280/B4EZk5QBm_IoAY-/1/1757602128003?e=1796860800&v=beta&t=poVrq-DmYJaRlNZPvdMMluYGftkY21567sRho_V-65E"
+      "year": "2024 – 2025",
+      "detail": "Más de 300 horas: Principiante en Programación (70 h), Java Orientado a Objetos (46 h), Java y Spring Framework (102 h), Inteligencia Artificial y Java (18 h), Emprendimiento y Agilidad (33 h) y Desarrollo Personal (34 h).",
+      "url": "https://app.aluracursos.com/user/luis27jaramillo/fullCertificate/36405d003d9ad0b09cc74db1997df971"
     },
     {
-      "title": "Técnico de Nivel Superior En Programación Computacional",
-      "issuer": "AIEP de la Universidad Andrés Bello",
+      "title": "Java y Spring Boot",
+      "issuer": "Alura Latam",
+      "year": "2024 – 2025",
+      "detail": "Java Web con Spring Boot (34 h), Java con Orientación a Objetos (36 h) y Java y Spring Boot (10 h): APIs REST, Spring Data JPA, buenas prácticas y seguridad de APIs.",
+      "url": "https://app.aluracursos.com/user/luis27jaramillo/fullCertificate/36405d003d9ad0b09cc74db1997df971"
+    },
+    {
+      "title": "Lógica de programación con JavaScript",
+      "issuer": "Alura Latam",
+      "year": "2024",
+      "detail": "24 horas: fundamentos de programación, funciones, listas y control de versiones con Git y GitHub.",
+      "url": "https://app.aluracursos.com/user/luis27jaramillo/fullCertificate/36405d003d9ad0b09cc74db1997df971"
+    },
+    {
+      "title": "SQL con MySQL",
+      "issuer": "Alura Latam · Data Science",
       "year": "2025",
-      "detail": "",
-      "url": "https://media.licdn.com/dms/image/v2/D4E2DAQHcR-Plq2DHmg/profile-treasury-document-cover-images_1920/B4EZmCZmliKQBM-/0/1758829375851?e=1796583600&v=beta&t=sznk7hXTf4FKWz14706kG-JaAXaSl9jhFy--oMxjuM0"
+      "detail": "28 horas: manipulación y consultas de datos, de lo básico a consultas avanzadas.",
+      "url": "https://app.aluracursos.com/user/luis27jaramillo/fullCertificate/36405d003d9ad0b09cc74db1997df971"
     }
   ],
   "testimonials": [],

@@ -365,7 +365,7 @@
             <p class="cert-meta">${escapeHTML([c.issuer, c.year].filter(Boolean).join(" · "))}</p>
             ${c.detail ? `<p>${escapeHTML(c.detail)}</p>` : ""}
           </div>
-          ${c.url ? '<span class="cert-link" aria-hidden="true">↗</span>' : ""}`;
+          ${c.url ? '<span class="cert-link">Verificar ↗</span>' : ""}`;
         return c.url
           ? `<a class="cert-card fade-up" href="${escapeHTML(c.url)}" target="_blank" rel="noopener">${inner}</a>`
           : `<div class="cert-card fade-up">${inner}</div>`;
