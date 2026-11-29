@@ -262,22 +262,109 @@
       `).join("");
     }
 
-    // Habilidades
-    const skills = document.getElementById("skills-grid");
-    if (skills && Array.isArray(site.skills)) {
-      skills.innerHTML = site.skills.map(s => {
-        const level = Math.max(0, Math.min(100, Number(s.level) || 0));
+    renderSkills(site, fill);
+  }
+
+  /* ================= HABILIDADES ================= */
+
+  // Íconos (trazos SVG estilo línea) disponibles para las categorías
+  const SKILL_ICONS = {
+    warehouse: '<path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-8h10v8"/><path d="M7 17h10"/>',
+    plug: '<path d="M9 7V3M15 7V3"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v4"/>',
+    smartphone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+    chart: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
+    code: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>',
+    sparkles: '<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/>',
+    database: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+    shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>'
+  };
+
+  // Colores de acento disponibles (R G B)
+  const SKILL_COLORS = {
+    blue: "59 130 246", cyan: "6 182 212", violet: "139 92 246",
+    emerald: "16 185 129", amber: "245 158 11", pink: "236 72 153"
+  };
+
+  function renderSkills(site, fill) {
+    // Cifras destacadas
+    const statsEl = document.getElementById("skill-stats");
+    if (statsEl && Array.isArray(site.skillStats)) {
+      statsEl.innerHTML = site.skillStats.map(st => {
+        const value = fill(st.value);
+        const m = value.match(/^(\D*)(\d+)(.*)$/);
+        const num = m ? `<span class="stat-num" data-count="${m[2]}">${escapeHTML(m[2])}</span>` : escapeHTML(value);
         return `
-          <div class="skill-card fade-up">
-            <div class="skill-header">
-              <span class="skill-icon" aria-hidden="true">${escapeHTML(s.icon)}</span>
-              <span class="skill-title">${escapeHTML(s.name)}</span>
-            </div>
-            <div class="skill-bar" role="img" aria-label="Nivel ${level}%"><span style="width:${level}%"></span></div>
-          </div>
-        `;
+          <div class="stat">
+            <div class="stat-value">${m ? escapeHTML(m[1]) + num + escapeHTML(m[3]) : num}</div>
+            <div class="stat-label">${escapeHTML(fill(st.label))}</div>
+          </div>`;
       }).join("");
+      animateCounters(statsEl);
     }
+
+    // Categorías
+    const bento = document.getElementById("skills-bento");
+    if (bento && Array.isArray(site.skillGroups)) {
+      bento.innerHTML = site.skillGroups.map((g, gi) => {
+        const rgb = SKILL_COLORS[g.color] || SKILL_COLORS.blue;
+        const icon = SKILL_ICONS[g.icon] || SKILL_ICONS.sparkles;
+        const skills = (g.skills || []).filter(s => s && s.name);
+        // Especialidades primero
+        skills.sort((a, b) => Number(Boolean(b.core)) - Number(Boolean(a.core)));
+        return `
+          <article class="skill-group fade-up${g.wide ? " wide" : ""}" style="--accent:${rgb};--i:${gi}">
+            <svg class="skill-group-watermark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">${icon}</svg>
+            <header class="skill-group-head">
+              <span class="skill-group-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icon}</svg>
+              </span>
+              <div>
+                <h3>${escapeHTML(g.name)}</h3>
+                ${g.description ? `<p>${escapeHTML(fill(g.description))}</p>` : ""}
+              </div>
+              <span class="skill-group-count" aria-label="${skills.length} habilidades">${String(skills.length).padStart(2, "0")}</span>
+            </header>
+            <ul class="chips">
+              ${skills.map((s, i) => `
+                <li class="chip${s.core ? " core" : ""}" style="--d:${i}">
+                  ${s.core ? '<span class="chip-star" aria-label="Especialidad">★</span>' : ""}${escapeHTML(s.name)}
+                </li>`).join("")}
+            </ul>
+          </article>`;
+      }).join("");
+
+      // Luz que sigue al mouse en cada tarjeta
+      if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
+        bento.querySelectorAll(".skill-group").forEach(card => {
+          card.addEventListener("pointermove", e => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+            card.style.setProperty("--my", `${e.clientY - r.top}px`);
+          });
+        });
+      }
+    }
+  }
+
+  // Cuenta de 0 al valor cuando la franja de cifras entra en pantalla
+  function animateCounters(root) {
+    const nums = root.querySelectorAll("[data-count]");
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+
+    nums.forEach(el => { el.textContent = "0"; });
+    const io = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      const start = performance.now();
+      const dur = 1400;
+      (function tick(now) {
+        const t = Math.min(1, (now - start) / dur);
+        const ease = 1 - Math.pow(1 - t, 3);
+        nums.forEach(el => { el.textContent = Math.round(Number(el.dataset.count) * ease); });
+        if (t < 1) requestAnimationFrame(tick);
+      })(start);
+    }, { threshold: 0.4 });
+    io.observe(root);
   }
 
   /* ================= PROYECTOS ================= */

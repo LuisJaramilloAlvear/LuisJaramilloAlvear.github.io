@@ -86,16 +86,57 @@ collections:
               - { name: title, label: Título, widget: string }
               - { name: subtitle, label: Bajada, widget: string, required: false }
 
-          - name: skills
-            label: Habilidades
-            label_singular: Habilidad
+          - name: skillStats
+            label: Habilidades – cifras destacadas
+            label_singular: Cifra
             widget: list
             collapsed: true
-            summary: "{{icon}} {{name}} – {{level}}%"
+            summary: "{{value}} {{label}}"
+            hint: "Números grandes que aparecen sobre las categorías (se animan contando). En el valor puedes usar {años}."
             fields:
-              - { name: icon, label: Ícono (emoji o texto corto), widget: string }
-              - { name: name, label: Nombre, widget: string }
-              - { name: level, label: Nivel (0 a 100), widget: number, value_type: int, min: 0, max: 100 }
+              - { name: value, label: Valor, widget: string, hint: "Ej: 2, 50+, {años}+" }
+              - { name: label, label: Texto, widget: string }
+
+          - name: skillGroups
+            label: Habilidades – categorías
+            label_singular: Categoría
+            widget: list
+            collapsed: true
+            summary: "{{name}}"
+            fields:
+              - { name: name, label: Nombre de la categoría, widget: string }
+              - { name: description, label: Frase corta, widget: string, required: false }
+              - name: icon
+                label: Ícono
+                widget: select
+                options:
+                  - { label: Bodega, value: warehouse }
+                  - { label: Conexión / API, value: plug }
+                  - { label: Celular / RF, value: smartphone }
+                  - { label: Gráfico, value: chart }
+                  - { label: Código, value: code }
+                  - { label: Destellos, value: sparkles }
+                  - { label: Base de datos, value: database }
+                  - { label: Escudo / seguridad, value: shield }
+              - name: color
+                label: Color
+                widget: select
+                options:
+                  - { label: Azul, value: blue }
+                  - { label: Celeste, value: cyan }
+                  - { label: Violeta, value: violet }
+                  - { label: Verde, value: emerald }
+                  - { label: Ámbar, value: amber }
+                  - { label: Rosado, value: pink }
+              - { name: wide, label: Tarjeta ancha, widget: boolean, default: false, required: false, hint: "Ocupa dos columnas en escritorio." }
+              - name: skills
+                label: Habilidades
+                label_singular: Habilidad
+                widget: list
+                summary: "{{name}}"
+                fields:
+                  - { name: name, label: Nombre, widget: string }
+                  - { name: core, label: "Especialidad principal (★)", widget: boolean, default: false, required: false }
 
           - name: projectsSection
             label: Proyectos – encabezado

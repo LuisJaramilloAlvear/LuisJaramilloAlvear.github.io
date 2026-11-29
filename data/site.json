@@ -50,68 +50,264 @@
   ],
   "skillsSection": {
     "title": "Habilidades Técnicas",
-    "subtitle": "Mi stack tecnológico para fusionar logística y código."
+    "subtitle": "Operación real + tecnología: el cruce donde construyo soluciones."
   },
-  "skills": [
+  "skillStats": [
     {
-      "icon": "📦",
-      "name": "Logística y WMS",
-      "level": 95
+      "value": "{años}+",
+      "label": "años en logística y operación"
     },
     {
-      "icon": "{ }",
-      "name": "PHP",
-      "level": 85
+      "value": "2",
+      "label": "implementaciones de WMS"
     },
     {
-      "icon": "🤖",
-      "name": "Android (Compose)",
-      "level": 80
+      "value": "6",
+      "label": "proyectos en el portafolio"
     },
     {
-      "icon": "⚡",
-      "name": "APIs REST",
-      "level": 90
+      "value": "0",
+      "label": "MDM para actualizar las RF"
+    }
+  ],
+  "skillGroups": [
+    {
+      "name": "Logística & WMS",
+      "icon": "warehouse",
+      "color": "blue",
+      "wide": true,
+      "description": "Dos décadas entendiendo la operación desde adentro.",
+      "skills": [
+        {
+          "name": "Oracle WMS Cloud",
+          "core": true
+        },
+        {
+          "name": "Implementación de WMS",
+          "core": true
+        },
+        {
+          "name": "Parametrización WMS",
+          "core": false
+        },
+        {
+          "name": "Procesos de CD y bodega",
+          "core": true
+        },
+        {
+          "name": "Key User / soporte operativo",
+          "core": false
+        },
+        {
+          "name": "Capacitación de usuarios",
+          "core": false
+        },
+        {
+          "name": "Trazabilidad LPN",
+          "core": false
+        },
+        {
+          "name": "Gestión de inventario",
+          "core": false
+        },
+        {
+          "name": "Auditoría y calidad",
+          "core": false
+        },
+        {
+          "name": "Mejora continua",
+          "core": false
+        }
+      ]
     },
     {
-      "icon": "JS",
-      "name": "JavaScript",
-      "level": 75
+      "name": "Integración & Backend",
+      "icon": "plug",
+      "color": "cyan",
+      "wide": false,
+      "description": "Conecto el WMS con lo que la operación necesita.",
+      "skills": [
+        {
+          "name": "APIs REST",
+          "core": true
+        },
+        {
+          "name": "Oracle WMS API (lgfapi v10)",
+          "core": true
+        },
+        {
+          "name": "PHP",
+          "core": true
+        },
+        {
+          "name": "PHP CLI + CRON",
+          "core": false
+        },
+        {
+          "name": "APIs intermedias",
+          "core": false
+        },
+        {
+          "name": "MariaDB",
+          "core": false
+        },
+        {
+          "name": "SQL",
+          "core": false
+        },
+        {
+          "name": "JSON",
+          "core": false
+        },
+        {
+          "name": "Linux",
+          "core": false
+        }
+      ]
     },
     {
-      "icon": "</>",
-      "name": "HTML / CSS",
-      "level": 90
+      "name": "Móvil & RF",
+      "icon": "smartphone",
+      "color": "violet",
+      "wide": true,
+      "description": "Herramientas en la mano del operario.",
+      "skills": [
+        {
+          "name": "PWA",
+          "core": true
+        },
+        {
+          "name": "Service Worker",
+          "core": true
+        },
+        {
+          "name": "Terminales RF",
+          "core": true
+        },
+        {
+          "name": "Android",
+          "core": false
+        },
+        {
+          "name": "Java / Kotlin",
+          "core": false
+        },
+        {
+          "name": "Jetpack Compose",
+          "core": false
+        },
+        {
+          "name": "Escaneo Data Matrix / LPN",
+          "core": false
+        },
+        {
+          "name": "Despliegue sin MDM",
+          "core": false
+        }
+      ]
     },
     {
-      "icon": "☕",
-      "name": "Java",
-      "level": 70
+      "name": "Datos & BI",
+      "icon": "chart",
+      "color": "emerald",
+      "wide": false,
+      "description": "Del dato operativo a la decisión, en tiempo real.",
+      "skills": [
+        {
+          "name": "Tableros KPI en tiempo real",
+          "core": true
+        },
+        {
+          "name": "Power BI",
+          "core": true
+        },
+        {
+          "name": "Excel / VBA",
+          "core": true
+        },
+        {
+          "name": "DAX",
+          "core": false
+        },
+        {
+          "name": "Python",
+          "core": false
+        },
+        {
+          "name": "Modelado de datos",
+          "core": false
+        },
+        {
+          "name": "Indicadores operativos",
+          "core": false
+        }
+      ]
     },
     {
-      "icon": "📊",
-      "name": "Power BI / DAX",
-      "level": 85
+      "name": "Web",
+      "icon": "code",
+      "color": "amber",
+      "wide": false,
+      "description": "Interfaces rápidas, claras y responsivas.",
+      "skills": [
+        {
+          "name": "HTML / CSS",
+          "core": true
+        },
+        {
+          "name": "JavaScript",
+          "core": false
+        },
+        {
+          "name": "Bootstrap",
+          "core": false
+        },
+        {
+          "name": "Diseño responsivo",
+          "core": false
+        },
+        {
+          "name": "Landing pages",
+          "core": false
+        }
+      ]
     },
     {
-      "icon": "🐍",
-      "name": "Python",
-      "level": 70
-    },
-    {
-      "icon": "📈",
-      "name": "Excel / VBA",
-      "level": 95
-    },
-    {
-      "icon": "🧠",
-      "name": "Desarrollo con IA",
-      "level": 80
-    },
-    {
-      "icon": "✔",
-      "name": "Testing / QA",
-      "level": 85
+      "name": "Forma de trabajo",
+      "icon": "sparkles",
+      "color": "pink",
+      "wide": true,
+      "description": "Lo que hace que la tecnología funcione en terreno.",
+      "skills": [
+        {
+          "name": "Puente operación ↔ tecnología",
+          "core": true
+        },
+        {
+          "name": "Desarrollo con IA",
+          "core": false
+        },
+        {
+          "name": "Automatización de procesos",
+          "core": true
+        },
+        {
+          "name": "Testing / QA",
+          "core": false
+        },
+        {
+          "name": "Análisis de procesos",
+          "core": false
+        },
+        {
+          "name": "Git / GitHub",
+          "core": false
+        },
+        {
+          "name": "Documentación técnica",
+          "core": false
+        }
+      ]
     }
   ],
   "projectsSection": {

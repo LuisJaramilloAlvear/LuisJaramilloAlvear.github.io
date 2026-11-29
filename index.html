@@ -90,10 +90,19 @@
 </section>
 
 <!-- ================= HABILIDADES ================= -->
-<section id="habilidades" class="section">
+<section id="habilidades" class="skills-section">
+  <div class="skills-bg" aria-hidden="true"></div>
+
   <h2 class="section-title fade-up" data-text="skillsSection.title">Habilidades Técnicas</h2>
   <p class="section-subtitle fade-up" data-text="skillsSection.subtitle"></p>
-  <div class="skills-grid" id="skills-grid"></div>
+
+  <!-- Cifras destacadas (site.json → skillStats) -->
+  <div class="skill-stats fade-up" id="skill-stats"></div>
+
+  <!-- Categorías (site.json → skillGroups) -->
+  <div class="skills-bento" id="skills-bento"></div>
+
+  <p class="skills-legend fade-up"><span class="chip core" aria-hidden="true">★</span> Especialidad principal</p>
 </section>
 
 <!-- ================= PROYECTOS ================= -->
