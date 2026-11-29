@@ -30,6 +30,28 @@ try:
 except ImportError:  # sin la librería, se renderiza en el navegador
     md_lib = None
 
+try:
+    from PIL import Image
+except ImportError:  # sin Pillow se usa la imagen general del sitio
+    Image = None
+
+
+def make_og_image(cover: str, target: Path) -> bool:
+    """Crea una imagen JPG 1200x630 (formato ideal para LinkedIn/WhatsApp)
+    a partir de la portada del artículo. Devuelve True si se creó."""
+    if not Image or not cover or re.match(r"^https?://", cover):
+        return False
+    src = ROOT / cover.lstrip("/")
+    if not src.is_file():
+        return False
+    W, H = 1200, 630
+    im = Image.open(src).convert("RGB")
+    canvas = Image.new("RGB", (W, H), (2, 6, 23))
+    im.thumbnail((W, H), Image.LANCZOS)
+    canvas.paste(im, ((W - im.width) // 2, (H - im.height) // 2))
+    canvas.save(target, "JPEG", quality=85, optimize=True)
+    return True
+
 
 def slugify(text: str) -> str:
     """Misma regla que slugify() en js/main.js."""
@@ -115,7 +137,12 @@ def build_page(post, prev_post, next_post, site_url, author):
     url = f"{site_url.rstrip('/')}/articulos/{slug}/"
     images = [i for i in (post.get("images") or []) if i]
     cover = images[0] if images else ""
-    og_image = absolute(cover, site_url) if cover else absolute("assets/img/og-image.jpg", site_url)
+    og_file = OUT_DIR / slug / "og.jpg"
+    og_file.parent.mkdir(parents=True, exist_ok=True)
+    if make_og_image(cover, og_file):
+        og_image = f"{url}og.jpg"
+    else:
+        og_image = absolute("assets/img/og-image.jpg", site_url)
     minutes = reading_minutes(post.get("content"))
 
     gallery = ""
@@ -173,6 +200,8 @@ def build_page(post, prev_post, next_post, site_url, author):
   <meta property="og:title" content="{esc(post["title"])}">
   <meta property="og:description" content="{esc(post.get("excerpt"))}">
   <meta property="og:image" content="{esc(og_image)}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="article:published_time" content="{esc(str(post.get("date", ""))[:10])}">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{json_ld}</script>

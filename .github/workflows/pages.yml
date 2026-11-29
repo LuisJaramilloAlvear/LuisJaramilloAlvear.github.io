@@ -30,7 +30,7 @@ jobs:
           python-version: "3.12"
 
       - name: Instalar dependencias
-        run: pip install "markdown>=3.7,<4"
+        run: pip install "markdown>=3.7,<4" "pillow>=10"
 
       - name: Generar páginas de artículos y sitemap
         run: python scripts/build_articles.py
