@@ -6,7 +6,7 @@
     "buttonText": "Explorar Proyectos"
   },
   "about": {
-    "title": "Sobre Mí",
+    "title": "Sobre Mí Persona",
     "subtitle": "Un viaje desde la operación en terreno hasta la creación de soluciones digitales.",
     "photo": "assets/img/perfil.webp",
     "name": "Luis Jaramillo Alvear",
@@ -53,18 +53,66 @@
     "subtitle": "Mi stack tecnológico para fusionar logística y código."
   },
   "skills": [
-    { "icon": "📦", "name": "Logística y WMS", "level": 95 },
-    { "icon": "{ }", "name": "PHP", "level": 85 },
-    { "icon": "🤖", "name": "Android (Compose)", "level": 80 },
-    { "icon": "⚡", "name": "APIs REST", "level": 90 },
-    { "icon": "JS", "name": "JavaScript", "level": 75 },
-    { "icon": "</>", "name": "HTML / CSS", "level": 90 },
-    { "icon": "☕", "name": "Java", "level": 70 },
-    { "icon": "📊", "name": "Power BI / DAX", "level": 85 },
-    { "icon": "🐍", "name": "Python", "level": 70 },
-    { "icon": "📈", "name": "Excel / VBA", "level": 95 },
-    { "icon": "🧠", "name": "Desarrollo con IA", "level": 80 },
-    { "icon": "✔", "name": "Testing / QA", "level": 85 }
+    {
+      "icon": "📦",
+      "name": "Logística y WMS",
+      "level": 95
+    },
+    {
+      "icon": "{ }",
+      "name": "PHP",
+      "level": 85
+    },
+    {
+      "icon": "🤖",
+      "name": "Android (Compose)",
+      "level": 80
+    },
+    {
+      "icon": "⚡",
+      "name": "APIs REST",
+      "level": 90
+    },
+    {
+      "icon": "JS",
+      "name": "JavaScript",
+      "level": 75
+    },
+    {
+      "icon": "</>",
+      "name": "HTML / CSS",
+      "level": 90
+    },
+    {
+      "icon": "☕",
+      "name": "Java",
+      "level": 70
+    },
+    {
+      "icon": "📊",
+      "name": "Power BI / DAX",
+      "level": 85
+    },
+    {
+      "icon": "🐍",
+      "name": "Python",
+      "level": 70
+    },
+    {
+      "icon": "📈",
+      "name": "Excel / VBA",
+      "level": 95
+    },
+    {
+      "icon": "🧠",
+      "name": "Desarrollo con IA",
+      "level": 80
+    },
+    {
+      "icon": "✔",
+      "name": "Testing / QA",
+      "level": 85
+    }
   ],
   "projectsSection": {
     "title": "Proyectos Destacados",
