@@ -9,6 +9,10 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const currentYear = new Date().getFullYear();
 
+  // Ruta hacia la raíz del sitio. Las páginas de artículos (articulos/x/)
+  // declaran <html data-base="../../"> para que los archivos se encuentren.
+  const BASE = document.documentElement.dataset.base || "";
+
   /* ================= UTILIDADES ================= */
 
   const escapeHTML = str =>
@@ -22,7 +26,7 @@
 
   // Carga un JSON sin caché (así los cambios del panel se ven al tiro)
   const loadJSON = url =>
-    fetch(url, { cache: "no-cache" }).then(res => {
+    fetch(BASE + url, { cache: "no-cache" }).then(res => {
       if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
       return res.json();
     });
@@ -38,8 +42,39 @@
   // para que funcionen también si el sitio vive en una subcarpeta (GitHub Pages).
   const assetUrl = src => {
     const s = String(src ?? "").trim();
-    return /^(https?:)?\/\//.test(s) ? s : s.replace(/^\/+/, "");
+    if (!s || /^([a-z]+:|\/\/|#)/i.test(s)) return s; // https:, mailto:, #ancla…
+    return BASE + s.replace(/^\/+/, "");
   };
+
+  // "¿Cómo actualizas 50 RF?" -> "como-actualizas-50-rf"
+  // (la misma regla usa scripts/build_articles.py para crear las páginas)
+  const slugify = str =>
+    String(str ?? "")
+      .normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 80)
+      .replace(/-+$/g, "");
+
+  const articleUrl = post => `${BASE}articulos/${slugify(post.title)}/`;
+
+  // "2026-02-05" -> "5 de febrero de 2026"
+  const formatDate = value => {
+    const iso = String(value ?? "").slice(0, 10);
+    const d = new Date(`${iso}T12:00:00`);
+    return isNaN(d)
+      ? String(value ?? "")
+      : d.toLocaleDateString("es-CL", { day: "numeric", month: "long", year: "numeric" });
+  };
+
+  const readingMinutes = text =>
+    Math.max(1, Math.round(String(text ?? "").split(/\s+/).filter(Boolean).length / 200));
+
+  const visiblePosts = posts =>
+    (Array.isArray(posts) ? posts : [])
+      .filter(p => p && p.title && !p.draft)
+      .sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
   // Une imágenes + video de un proyecto/post en una lista para el carrusel
   const toMedia = item => [
@@ -263,6 +298,120 @@
     }
 
     renderSkills(site, fill);
+    renderHome(site, fill);
+  }
+
+  /* ================= PORTADA, SERVICIOS, PROCESO, FORMACIÓN ================= */
+  function renderHome(site, fill) {
+    // Etiquetas de la portada
+    const badges = document.getElementById("hero-badges");
+    if (badges) {
+      badges.innerHTML = (site.hero?.badges || [])
+        .filter(Boolean)
+        .map(b => `<li>${escapeHTML(fill(b))}</li>`)
+        .join("");
+    }
+
+    // Servicios
+    const services = document.getElementById("services-grid");
+    if (services && Array.isArray(site.services)) {
+      services.innerHTML = site.services.map((sv, i) => {
+        const rgb = SKILL_COLORS[sv.color] || SKILL_COLORS.blue;
+        const icon = SKILL_ICONS[sv.icon] || SKILL_ICONS.sparkles;
+        return `
+          <article class="service-card fade-up" style="--accent:${rgb};--i:${i}">
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icon}</svg>
+            </span>
+            <h3>${escapeHTML(sv.title)}</h3>
+            <p>${escapeHTML(fill(sv.description))}</p>
+            ${(sv.tags || []).length ? `<ul class="service-tags">${sv.tags.map(t => `<li>${escapeHTML(t)}</li>`).join("")}</ul>` : ""}
+          </article>`;
+      }).join("");
+    }
+
+    // Opciones del formulario según los servicios
+    const select = document.getElementById("f-servicio");
+    if (select && Array.isArray(site.services) && select.options.length <= 1) {
+      [...site.services.map(sv => sv.title), "Otro / aún no lo tengo claro"].forEach(t => {
+        const opt = document.createElement("option");
+        opt.value = opt.textContent = t;
+        select.appendChild(opt);
+      });
+    }
+
+    // Cómo trabajo
+    const steps = document.getElementById("process-steps");
+    if (steps && Array.isArray(site.process)) {
+      steps.innerHTML = site.process.map((st, i) => `
+        <li class="process-step">
+          <span class="process-num">${String(i + 1).padStart(2, "0")}</span>
+          <h4>${escapeHTML(st.title)}</h4>
+          <p>${escapeHTML(fill(st.text))}</p>
+        </li>`).join("");
+    }
+
+    // Formación
+    const certs = document.getElementById("certs-grid");
+    const certList = (site.certifications || []).filter(c => c && c.title);
+    if (certs) {
+      certs.innerHTML = certList.map(c => {
+        const inner = `
+          <span class="cert-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 13.5-1.5 8 5-3 5 3-1.5-8"/></svg>
+          </span>
+          <div>
+            <h3>${escapeHTML(c.title)}</h3>
+            <p class="cert-meta">${escapeHTML([c.issuer, c.year].filter(Boolean).join(" · "))}</p>
+            ${c.detail ? `<p>${escapeHTML(c.detail)}</p>` : ""}
+          </div>
+          ${c.url ? '<span class="cert-link" aria-hidden="true">↗</span>' : ""}`;
+        return c.url
+          ? `<a class="cert-card fade-up" href="${escapeHTML(c.url)}" target="_blank" rel="noopener">${inner}</a>`
+          : `<div class="cert-card fade-up">${inner}</div>`;
+      }).join("");
+    }
+
+    // Recomendaciones
+    const testi = document.getElementById("testimonials-grid");
+    const testiList = (site.testimonials || []).filter(t => t && t.quote);
+    if (testi) {
+      testi.innerHTML = testiList.map(t => `
+        <figure class="testimonial fade-up">
+          <blockquote>“${escapeHTML(t.quote)}”</blockquote>
+          <figcaption><strong>${escapeHTML(t.name)}</strong>${t.role ? `<span>${escapeHTML(t.role)}</span>` : ""}</figcaption>
+        </figure>`).join("");
+    }
+
+    // Si no hay formación ni recomendaciones, se oculta la sección completa
+    const credSection = document.getElementById("formacion");
+    if (credSection) credSection.hidden = !certList.length && !testiList.length;
+  }
+
+  /* ================= ÚLTIMOS ARTÍCULOS ================= */
+  function renderLatestPosts(posts) {
+    const box = document.getElementById("latest-posts");
+    if (!box) return;
+    const list = visiblePosts(posts).slice(0, 3);
+    if (!list.length) {
+      document.getElementById("articulos").hidden = true;
+      return;
+    }
+    box.innerHTML = list.map((p, i) => {
+      const cover = (p.images || []).find(Boolean);
+      return `
+        <a class="latest-card fade-up" href="${articleUrl(p)}" style="--i:${i}">
+          <div class="latest-cover${cover ? "" : " no-img"}">
+            ${cover ? `<img src="${escapeHTML(assetUrl(cover))}" alt="" loading="lazy" decoding="async">` : `<span aria-hidden="true">ANTOL<b>DEV</b></span>`}
+          </div>
+          <div class="latest-body">
+            <span class="latest-meta">${escapeHTML(formatDate(p.date))} · ${readingMinutes(p.content)} min de lectura</span>
+            <h3>${escapeHTML(p.title)}</h3>
+            <p>${escapeHTML(p.excerpt)}</p>
+            <span class="latest-more">Leer artículo →</span>
+          </div>
+        </a>`;
+    }).join("");
   }
 
   /* ================= HABILIDADES ================= */
@@ -370,11 +519,13 @@
   /* ================= PROYECTOS ================= */
   function renderProjects(projects) {
     const grid = document.getElementById("projects-grid");
+    const featuredBox = document.getElementById("project-featured");
     const modal = document.getElementById("project-modal");
     if (!grid || !modal) return;
 
     const titleEl = document.getElementById("project-title");
     const descEl = document.getElementById("project-description");
+    const psrEl = document.getElementById("project-psr");
     const techsEl = document.getElementById("project-techs");
     const linkEl = document.getElementById("project-link");
     const carouselEl = modal.querySelector(".carousel");
@@ -382,9 +533,23 @@
     const shorten = (text, max = 120) =>
       text.length > max ? text.slice(0, text.lastIndexOf(" ", max)) + "…" : text;
 
+    // Bloque Problema / Solución / Resultado (si el proyecto lo tiene)
+    const psrHTML = p => {
+      const rows = [["Problema", p.problem], ["Solución", p.solution], ["Resultado", p.result]]
+        .filter(([, v]) => v);
+      return rows.map(([k, v]) => `
+        <div class="psr-item psr-${k.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")}">
+          <span class="psr-label">${k}</span>
+          <p>${escapeHTML(v)}</p>
+        </div>`).join("");
+    };
+
     const openProject = project => {
       titleEl.textContent = project.title;
       descEl.textContent = project.description || "";
+      const psr = psrHTML(project);
+      psrEl.innerHTML = psr;
+      psrEl.hidden = !psr;
       techsEl.innerHTML = (project.technologies || [])
         .map(t => `<span class="tech-tag">${escapeHTML(t)}</span>`)
         .join("");
@@ -396,8 +561,34 @@
       openModal(modal);
     };
 
+    // ----- Proyecto destacado -----
+    const featured = projects.find(p => p.featured);
+    if (featuredBox) {
+      featuredBox.innerHTML = "";
+      if (featured) {
+        const el = document.createElement("article");
+        el.className = "project-featured fade-up";
+        el.innerHTML = `
+          <div class="pf-media">
+            ${featured.image ? `<img src="${escapeHTML(assetUrl(featured.image))}" alt="" loading="lazy" decoding="async">` : ""}
+          </div>
+          <div class="pf-body">
+            <span class="pf-badge">★ Proyecto destacado</span>
+            <h3>${escapeHTML(featured.title)}</h3>
+            <div class="psr">${psrHTML(featured) || `<p>${escapeHTML(featured.description || "")}</p>`}</div>
+            <div class="tech-list">${(featured.technologies || []).slice(0, 6)
+              .map(t => `<span class="tech-tag">${escapeHTML(t)}</span>`).join("")}</div>
+            <button type="button" class="btn-primary pf-open" aria-haspopup="dialog">Ver el proyecto completo</button>
+          </div>`;
+        el.querySelector(".pf-open").addEventListener("click", () => openProject(featured));
+        el.querySelector(".pf-media").addEventListener("click", () => openProject(featured));
+        featuredBox.appendChild(el);
+      }
+    }
+
+    // ----- Resto de proyectos -----
     grid.innerHTML = "";
-    projects.forEach(project => {
+    projects.filter(p => p !== featured).forEach(project => {
       const card = document.createElement("button");
       card.type = "button";
       card.className = "project-card fade-up";
@@ -442,11 +633,13 @@
     const sendWeb3Forms = async () => {
       const payload = new FormData();
       payload.append("access_key", web3Key);
-      payload.append("subject", subject);
+      const servicio = form.servicio?.value || "";
+      payload.append("subject", servicio ? `${subject} – ${servicio}` : subject);
       payload.append("from_name", "Sitio ANTOL DEV");
       payload.append("name", form.nombre.value.trim());
       payload.append("email", form.email.value.trim());
       payload.append("replyto", form.email.value.trim());
+      if (servicio) payload.append("servicio", servicio);
       payload.append("message", form.mensaje.value.trim());
 
       const res = await fetch("https://api.web3forms.com/submit", {
@@ -610,8 +803,18 @@
       });
   }
 
+  if (document.getElementById("latest-posts")) {
+    loadJSON("data/posts.json")
+      .then(posts => {
+        renderLatestPosts(posts);
+        observeReveals();
+      })
+      .catch(err => console.error(err));
+  }
+
   window.ANTOL = {
     openModal, closeModal, buildCarousel, escapeHTML,
-    loadJSON, toMedia, assetUrl, observeReveals, siteReady
+    loadJSON, toMedia, assetUrl, observeReveals, siteReady,
+    slugify, articleUrl, formatDate, readingMinutes, visiblePosts, BASE
   };
 })();

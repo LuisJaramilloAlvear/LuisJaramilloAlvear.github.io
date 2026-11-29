@@ -38,14 +38,81 @@ collections:
         format: json
         fields:
 
+          - name: siteUrl
+            label: Dirección del sitio
+            widget: string
+            hint: "URL pública completa, sin / final. Se usa para las vistas previas al compartir. Cámbiala si conectas un dominio propio."
+
           - name: hero
             label: Portada (inicio)
             widget: object
             fields:
-              - { name: name, label: Nombre grande, widget: string }
-              - { name: subtitle, label: Subtítulo, widget: string }
-              - { name: tagline, label: Frase, widget: string, required: false }
-              - { name: buttonText, label: Texto del botón, widget: string }
+              - { name: eyebrow, label: Etiqueta superior, widget: string, required: false }
+              - { name: title, label: Título (primera parte), widget: string }
+              - { name: highlight, label: Título (parte destacada en color), widget: string }
+              - { name: subtitle, label: Bajada, widget: text, hint: "Puedes usar {años}." }
+              - { name: badges, label: Etiquetas de prueba, widget: list, required: false, hint: "Frases cortas. Puedes usar {años}." }
+              - { name: ctaPrimary, label: Botón principal (va a Contacto), widget: string }
+              - { name: ctaSecondary, label: Botón secundario (va a Proyectos), widget: string }
+              - { name: image, label: Imagen, widget: image }
+              - { name: imageCaption, label: Texto bajo la imagen, widget: string, required: false }
+
+          - name: servicesSection
+            label: Servicios – encabezado
+            widget: object
+            fields:
+              - { name: title, label: Título, widget: string }
+              - { name: subtitle, label: Bajada, widget: string, required: false }
+
+          - name: services
+            label: Servicios
+            label_singular: Servicio
+            widget: list
+            collapsed: true
+            summary: "{{title}}"
+            hint: "Estos servicios también aparecen como opciones en el formulario de contacto."
+            fields:
+              - { name: title, label: Nombre del servicio, widget: string }
+              - { name: description, label: Descripción, widget: text }
+              - name: icon
+                label: Ícono
+                widget: select
+                options:
+                  - { label: Bodega, value: warehouse }
+                  - { label: Conexión / API, value: plug }
+                  - { label: Celular / RF, value: smartphone }
+                  - { label: Gráfico, value: chart }
+                  - { label: Código, value: code }
+                  - { label: Destellos, value: sparkles }
+                  - { label: Base de datos, value: database }
+                  - { label: Escudo / seguridad, value: shield }
+              - name: color
+                label: Color
+                widget: select
+                options:
+                  - { label: Azul, value: blue }
+                  - { label: Celeste, value: cyan }
+                  - { label: Violeta, value: violet }
+                  - { label: Verde, value: emerald }
+                  - { label: Ámbar, value: amber }
+                  - { label: Rosado, value: pink }
+              - { name: tags, label: Etiquetas, widget: list, required: false }
+
+          - name: processSection
+            label: Cómo trabajo – encabezado
+            widget: object
+            fields:
+              - { name: title, label: Título, widget: string }
+
+          - name: process
+            label: Cómo trabajo – pasos
+            label_singular: Paso
+            widget: list
+            collapsed: true
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Paso, widget: string }
+              - { name: text, label: Descripción, widget: text }
 
           - name: about
             label: Sobre mí
@@ -145,6 +212,47 @@ collections:
               - { name: title, label: Título, widget: string }
               - { name: subtitle, label: Bajada, widget: string, required: false }
 
+          - name: credentialsSection
+            label: Formación y recomendaciones – encabezado
+            widget: object
+            fields:
+              - { name: title, label: Título, widget: string }
+              - { name: subtitle, label: Bajada, widget: string, required: false }
+
+          - name: certifications
+            label: Formación y certificaciones
+            label_singular: Certificación
+            widget: list
+            collapsed: true
+            summary: "{{title}} · {{year}}"
+            required: false
+            fields:
+              - { name: title, label: Nombre, widget: string }
+              - { name: issuer, label: Institución, widget: string, required: false }
+              - { name: year, label: Año, widget: string, required: false }
+              - { name: detail, label: Detalle, widget: string, required: false }
+              - { name: url, label: Link a la credencial (opcional), widget: string, required: false }
+
+          - name: testimonials
+            label: Recomendaciones
+            label_singular: Recomendación
+            widget: list
+            collapsed: true
+            summary: "{{name}}"
+            required: false
+            hint: "Por ejemplo, recomendaciones de LinkedIn. Si no hay ninguna, la sección se oculta sola."
+            fields:
+              - { name: quote, label: Texto, widget: text }
+              - { name: name, label: Nombre, widget: string }
+              - { name: role, label: Cargo / empresa, widget: string, required: false }
+
+          - name: latestPostsSection
+            label: Últimos artículos (inicio) – encabezado
+            widget: object
+            fields:
+              - { name: title, label: Título, widget: string }
+              - { name: subtitle, label: Bajada, widget: string, required: false }
+
           - name: blogSection
             label: Blog – encabezado
             widget: object
@@ -174,11 +282,13 @@ collections:
               - { name: whatsapp, label: Número de WhatsApp, widget: string, hint: "Con código de país, solo números. Ej: 56912345678", required: false }
               - { name: whatsappMessage, label: Mensaje inicial de WhatsApp, widget: string, required: false }
               - { name: linkedin, label: URL de LinkedIn, widget: string, required: false }
+              - { name: github, label: URL de GitHub, widget: string, required: false }
 
           - name: footer
             label: Pie de página
             widget: object
             fields:
+              - { name: tagline, label: Frase del pie de página, widget: string, required: false }
               - { name: text, label: Texto (después del ©año), widget: string }
 
   # =====================================================
@@ -192,7 +302,16 @@ collections:
     identifier_field: title
     fields:
       - { name: title, label: Título, widget: string }
+      - name: featured
+        label: Proyecto destacado
+        widget: boolean
+        default: false
+        required: false
+        hint: "Se muestra en grande al inicio de Proyectos. Marca solo uno."
       - { name: description, label: Descripción, widget: text }
+      - { name: problem, label: Problema, widget: text, required: false, hint: "Opcional. Problema / Solución / Resultado se muestran destacados." }
+      - { name: solution, label: Solución, widget: text, required: false }
+      - { name: result, label: Resultado, widget: text, required: false }
       - { name: image, label: Imagen de portada, widget: image }
       - name: technologies
         label: Tecnologías

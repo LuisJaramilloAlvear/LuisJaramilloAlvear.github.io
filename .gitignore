@@ -6,3 +6,8 @@ config.local.php
 Thumbs.db
 .vscode/
 *.swp
+
+# Generados automáticamente al publicar (scripts/build_articles.py)
+articulos/
+sitemap.xml
+__pycache__/

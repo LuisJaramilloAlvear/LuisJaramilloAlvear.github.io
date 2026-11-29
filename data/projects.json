@@ -19,7 +19,11 @@
       "assets/img/ConsultaOB/actualizacion.webp",
       "assets/img/ConsultaOB/android-vs-pwa.webp"
     ],
-    "video": ""
+    "video": "",
+    "featured": true,
+    "problem": "Oracle WMS tenía la información, pero la pantalla estándar no mostraba en el RF los LPN empacados con auditoría pendiente como la operación los necesitaba.",
+    "solution": "Una PWA conectada a las APIs REST de Oracle WMS (lgfapi v10) que consulta cada LPN y lista los pendientes de auditoría, sin modificar el sistema principal.",
+    "result": "Información completa del LPN al instante en el RF, y actualizaciones en todos los equipos con un solo despliegue en el servidor: sin APK y sin MDM."
   },
   {
     "title": "Tableros KPI en tiempo real",
@@ -35,7 +39,8 @@
     ],
     "demoUrl": "",
     "images": [],
-    "video": ""
+    "video": "",
+    "featured": false
   },
   {
     "title": "Lector Data Matrix + API intermedia",
@@ -70,7 +75,8 @@
       "assets/img/LectorData/12.webp",
       "assets/img/LectorData/13.webp"
     ],
-    "video": ""
+    "video": "",
+    "featured": false
   },
   {
     "title": "Sesiones en terminales RF (en desarrollo)",
@@ -84,7 +90,8 @@
     ],
     "demoUrl": "",
     "images": [],
-    "video": ""
+    "video": "",
+    "featured": false
   },
   {
     "title": "Registro de Problemas (Android RF)",
@@ -117,10 +124,11 @@
       "assets/img/RegistroProblemas/x2.webp",
       "assets/img/RegistroProblemas/0.webp"
     ],
-    "video": ""
+    "video": "",
+    "featured": false
   },
   {
-    "title": "Esto es lo que podría estar haciendo tu página hoy",
+    "title": "Landing page comercial – Cocinas industriales",
     "description": "Landing page moderna y profesional, diseñada para convertir visitas en clientes. Ideal para negocios que quieren vender más y verse bien desde el primer segundo.",
     "image": "assets/img/LandinPage/portada.webp",
     "technologies": [
@@ -143,6 +151,7 @@
       "assets/img/LandinPage/9.webp",
       "assets/img/LandinPage/10.webp"
     ],
-    "video": ""
+    "video": "",
+    "featured": false
   }
 ]

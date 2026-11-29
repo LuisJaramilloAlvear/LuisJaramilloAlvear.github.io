@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Blog Técnico – ANTOL DEV</title>
-  <meta name="description" content="Blog técnico de ANTOL DEV: experiencia real en logística, WMS y desarrollo de software.">
+  <meta name="description" content="Artículos sobre logística, Oracle WMS, PWA para terminales RF, APIs y tableros KPI, escritos desde la experiencia en operación real.">
   <meta name="theme-color" content="#020617">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://luisjaramilloalvear.github.io/blog.html">
-  <meta property="og:url" content="https://luisjaramilloalvear.github.io/blog.html">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CL">
   <meta property="og:site_name" content="ANTOL DEV">
+  <meta property="og:url" content="https://luisjaramilloalvear.github.io/blog.html">
   <meta property="og:title" content="Blog Técnico – ANTOL DEV">
-  <meta property="og:description" content="Experiencia real en logística, WMS y desarrollo de software.">
+  <meta property="og:description" content="Logística, WMS, PWA para RF y APIs desde la operación real.">
   <meta property="og:image" content="https://luisjaramilloalvear.github.io/assets/img/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -32,46 +32,37 @@
       <span></span><span></span><span></span>
     </button>
     <nav id="main-nav" aria-label="Principal">
-      <a href="index.html">Inicio</a>
-      <a href="index.html#sobre">Sobre mí</a>
+      <a href="index.html#servicios">Servicios</a>
       <a href="index.html#proyectos">Proyectos</a>
+      <a href="index.html#sobre">Sobre mí</a>
       <a href="blog.html" aria-current="page">Blog</a>
-      <a href="index.html#contacto">Contacto</a>
+      <a href="index.html#contacto" class="nav-cta">Conversemos</a>
     </nav>
   </div>
 </header>
 
 <main id="contenido">
-  <section class="section">
+  <section class="blog-section">
     <h1 class="section-title fade-up" data-text="blogSection.title">Blog Técnico</h1>
     <p class="section-subtitle fade-up" data-text="blogSection.subtitle">
       Experiencia real en logística, WMS y desarrollo.
     </p>
 
+    <!-- blog.js inserta el artículo más reciente destacado + la lista -->
     <div id="blog-list" class="blog-list"></div>
+
+    <aside class="article-cta fade-up">
+      <h2>¿Tienes un desafío parecido en tu operación?</h2>
+      <p>Cuéntame qué está pasando y vemos juntos cómo resolverlo.</p>
+      <a href="index.html#contacto" class="btn-primary">Conversemos</a>
+    </aside>
   </section>
 </main>
 
-<!-- ================= MODAL POST ================= -->
-<div id="blog-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-  <div class="modal-content">
-    <button type="button" class="modal-close" aria-label="Cerrar">✕</button>
-
-    <h2 id="modal-title"></h2>
-    <span id="modal-date" class="modal-date"></span>
-    <div id="modal-content"></div>
-
-    <div class="carousel" hidden></div>
-  </div>
-</div>
-
 <footer class="footer">
-  <p>© <span id="year">2026</span> <span data-text="footer.text">ANTOL DEV – Luis Jaramillo</span></p>
+  <p class="footer-copy">© <span id="year">2026</span> <span data-text="footer.text">ANTOL DEV – Luis Jaramillo</span></p>
 </footer>
 
-<!-- Convierte el texto con formato (Markdown) de los posts a HTML seguro -->
-<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
 <script src="js/main.js"></script>
 <script src="js/blog.js"></script>
 </body>

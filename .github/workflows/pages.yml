@@ -1,0 +1,52 @@
+# Publica el sitio en GitHub Pages en cada cambio (incluidos los del panel /admin).
+# Antes de subir, genera una página por artículo del blog y el sitemap.
+#
+# Requisito (una sola vez): Settings → Pages → Source: "GitHub Actions".
+
+name: Publicar sitio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install "markdown>=3.7,<4"
+
+      - name: Generar páginas de artículos y sitemap
+        run: python scripts/build_articles.py
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

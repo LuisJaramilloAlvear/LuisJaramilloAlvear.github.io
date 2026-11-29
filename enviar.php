@@ -64,6 +64,7 @@ if (count($envios) >= $maxEnvios) {
 $nombre  = trim((string) ($_POST["nombre"] ?? ""));
 $email   = trim((string) ($_POST["email"] ?? ""));
 $mensaje = trim((string) ($_POST["mensaje"] ?? ""));
+$servicio = mb_substr(trim((string) ($_POST["servicio"] ?? "")), 0, 120);
 
 if ($nombre === "" || $email === "" || $mensaje === "") {
   responder(400, ["ok" => false, "error" => "Por favor completa todos los campos."]);
@@ -83,7 +84,9 @@ $nombre = preg_replace("/[\r\n]+/", " ", $nombre);
 // ================= EMAIL =================
 $contenido = "Nuevo mensaje desde el sitio ANTOL DEV\n\n"
            . "Nombre: {$nombre}\n"
-           . "Correo: {$email}\n\n"
+           . "Correo: {$email}\n"
+           . ($servicio !== "" ? "Servicio: {$servicio}\n" : "")
+           . "\n"
            . "Mensaje:\n{$mensaje}\n";
 
 $headers  = $remitente !== "" ? "From: {$remitente}\r\n" : "";
