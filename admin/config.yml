@@ -231,7 +231,7 @@ collections:
               - { name: issuer, label: Institución, widget: string, required: false }
               - { name: year, label: Año, widget: string, required: false }
               - { name: detail, label: Detalle, widget: string, required: false }
-              - { name: url, label: Link a la credencial (opcional), widget: string, required: false }
+              - { name: url, label: Link a la credencial (opcional), widget: string, required: false, hint: "Usa un link permanente (por ejemplo, el de verificación de Alura) o sube el certificado al sitio. Los links de imágenes de LinkedIn caducan." }
 
           - name: testimonials
             label: Recomendaciones

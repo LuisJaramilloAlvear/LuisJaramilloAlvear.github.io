@@ -1901,10 +1901,53 @@ a.cert-card:hover .cert-link {
   padding-right: 5.5rem;
 }
 
+/* El título profesional (primera certificación) va destacado a todo el ancho */
+.certs-grid > .cert-card:first-child {
+  grid-column: 1 / -1;
+  padding: 1.9rem;
+  border-color: rgba(251, 191, 36, 0.55);
+  background:
+    radial-gradient(500px 180px at 0% 0%, rgba(251, 191, 36, 0.16), transparent 70%),
+    rgba(6, 11, 28, 0.95);
+}
+
+.certs-grid > .cert-card:first-child h3 {
+  font-size: 1.25rem;
+}
+
+.certs-grid > .cert-card:first-child .cert-badge {
+  width: 58px;
+  height: 58px;
+}
+
+.cert-card {
+  min-width: 0;
+}
+
+.cert-card h3 {
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 760px) {
   .certs-grid,
   .testimonials-grid {
     grid-template-columns: 1fr;
+  }
+
+  .cert-card,
+  .certs-grid > .cert-card:first-child {
+    flex-wrap: wrap;
+    padding: 1.3rem;
+  }
+
+  .cert-card h3 {
+    padding-right: 0;
+  }
+
+  .cert-link {
+    position: static;
+    flex-basis: 100%;
+    padding-left: 0;
   }
 }
 

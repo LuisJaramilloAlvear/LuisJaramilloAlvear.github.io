@@ -147,6 +147,11 @@
       "text": "Más de 300 horas de formación con Oracle y Alura Latam en Java, Spring Boot, APIs REST y bases de datos. El salto definitivo al desarrollo."
     },
     {
+      "period": "Septiembre 2025",
+      "title": "Título en Programación Computacional",
+      "text": "Técnico de Nivel Superior en Programación Computacional (AIEP – Universidad Andrés Bello), con máxima distinción."
+    },
+    {
       "period": "2025 – Presente",
       "title": "Backend, Android y PWA para Operación",
       "text": "PWA para RF conectadas a Oracle WMS (ConsultaOB, CambioClave), API intermedia, tableros KPI en tiempo real y trazabilidad de sesiones RF."
@@ -431,6 +436,13 @@
     "subtitle": "La base formal detrás de la experiencia en terreno. Cada certificado se puede verificar."
   },
   "certifications": [
+    {
+      "title": "Técnico de Nivel Superior en Programación Computacional",
+      "issuer": "Instituto Profesional AIEP – Universidad Andrés Bello",
+      "year": "2025",
+      "detail": "Titulado con máxima distinción (nota 6,7), aprobado por unanimidad.",
+      "url": "assets/certs/aiep-titulo.webp"
+    },
     {
       "title": "Oracle Next Education (ONE) – G7",
       "issuer": "Oracle + Alura Latam",

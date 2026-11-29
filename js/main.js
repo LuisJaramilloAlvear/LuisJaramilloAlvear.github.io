@@ -367,7 +367,7 @@
           </div>
           ${c.url ? '<span class="cert-link">Verificar ↗</span>' : ""}`;
         return c.url
-          ? `<a class="cert-card fade-up" href="${escapeHTML(c.url)}" target="_blank" rel="noopener">${inner}</a>`
+          ? `<a class="cert-card fade-up" href="${escapeHTML(assetUrl(c.url))}" target="_blank" rel="noopener">${inner}</a>`
           : `<div class="cert-card fade-up">${inner}</div>`;
       }).join("");
     }
