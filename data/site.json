@@ -22,10 +22,10 @@
   },
   "services": [
     {
-      "icon": "smartphone",
-      "color": "violet",
       "title": "Apps para terminales RF",
       "description": "PWA y apps Android para escanear, consultar y registrar directamente desde el RF. Se actualizan desde el servidor, sin MDM.",
+      "icon": "smartphone",
+      "color": "violet",
       "tags": [
         "PWA",
         "Android",
@@ -33,10 +33,10 @@
       ]
     },
     {
-      "icon": "plug",
-      "color": "cyan",
       "title": "Integraciones con tu WMS",
       "description": "Conecto el WMS con lo que la operación necesita mediante APIs, sin modificar el sistema principal.",
+      "icon": "plug",
+      "color": "cyan",
       "tags": [
         "Oracle WMS",
         "APIs REST",
@@ -44,10 +44,10 @@
       ]
     },
     {
-      "icon": "chart",
-      "color": "emerald",
       "title": "Tableros KPI en tiempo real",
       "description": "Indicadores operativos actualizados al momento, para decidir hoy y no al día siguiente.",
+      "icon": "chart",
+      "color": "emerald",
       "tags": [
         "KPI",
         "Power BI",
@@ -55,10 +55,10 @@
       ]
     },
     {
-      "icon": "warehouse",
-      "color": "blue",
       "title": "Implementación y mejora de WMS",
       "description": "Acompañamiento en levantamiento de procesos, parametrización y capacitación de usuarios finales.",
+      "icon": "warehouse",
+      "color": "blue",
       "tags": [
         "Key User",
         "Procesos",
@@ -66,10 +66,10 @@
       ]
     },
     {
-      "icon": "sparkles",
-      "color": "pink",
       "title": "Automatización de procesos",
       "description": "Reportes, cruces y validaciones automáticas que eliminan trabajo manual y errores.",
+      "icon": "sparkles",
+      "color": "pink",
       "tags": [
         "Excel / VBA",
         "Python",
@@ -77,10 +77,10 @@
       ]
     },
     {
-      "icon": "code",
-      "color": "amber",
       "title": "Sitios web y landing pages",
       "description": "Páginas rápidas, claras y pensadas para convertir visitas en clientes.",
+      "icon": "code",
+      "color": "amber",
       "tags": [
         "HTML / CSS",
         "JavaScript",
@@ -107,272 +107,6 @@
     {
       "title": "Mejora continua",
       "text": "Ajustes según el uso real, desplegados de forma centralizada y sin detener la operación."
-    }
-  ],
-  "projectsSection": {
-    "title": "Proyectos Destacados",
-    "subtitle": "Donde las ideas se convierten en soluciones funcionales."
-  },
-  "skillsSection": {
-    "title": "Habilidades Técnicas",
-    "subtitle": "Operación real + tecnología: el cruce donde construyo soluciones."
-  },
-  "skillStats": [
-    {
-      "value": "{años}+",
-      "label": "años en logística y operación"
-    },
-    {
-      "value": "2",
-      "label": "implementaciones de WMS"
-    },
-    {
-      "value": "6",
-      "label": "proyectos en el portafolio"
-    },
-    {
-      "value": "0",
-      "label": "MDM para actualizar las RF"
-    }
-  ],
-  "skillGroups": [
-    {
-      "name": "Logística & WMS",
-      "icon": "warehouse",
-      "color": "blue",
-      "wide": true,
-      "description": "Dos décadas entendiendo la operación desde adentro.",
-      "skills": [
-        {
-          "name": "Oracle WMS Cloud",
-          "core": true
-        },
-        {
-          "name": "Implementación de WMS",
-          "core": true
-        },
-        {
-          "name": "Parametrización WMS",
-          "core": false
-        },
-        {
-          "name": "Procesos de CD y bodega",
-          "core": true
-        },
-        {
-          "name": "Key User / soporte operativo",
-          "core": false
-        },
-        {
-          "name": "Capacitación de usuarios",
-          "core": false
-        },
-        {
-          "name": "Trazabilidad LPN",
-          "core": false
-        },
-        {
-          "name": "Gestión de inventario",
-          "core": false
-        },
-        {
-          "name": "Auditoría y calidad",
-          "core": false
-        },
-        {
-          "name": "Mejora continua",
-          "core": false
-        }
-      ]
-    },
-    {
-      "name": "Integración & Backend",
-      "icon": "plug",
-      "color": "cyan",
-      "wide": false,
-      "description": "Conecto el WMS con lo que la operación necesita.",
-      "skills": [
-        {
-          "name": "APIs REST",
-          "core": true
-        },
-        {
-          "name": "Oracle WMS API (lgfapi v10)",
-          "core": true
-        },
-        {
-          "name": "PHP",
-          "core": true
-        },
-        {
-          "name": "PHP CLI + CRON",
-          "core": false
-        },
-        {
-          "name": "APIs intermedias",
-          "core": false
-        },
-        {
-          "name": "MariaDB",
-          "core": false
-        },
-        {
-          "name": "SQL",
-          "core": false
-        },
-        {
-          "name": "JSON",
-          "core": false
-        },
-        {
-          "name": "Linux",
-          "core": false
-        }
-      ]
-    },
-    {
-      "name": "Móvil & RF",
-      "icon": "smartphone",
-      "color": "violet",
-      "wide": true,
-      "description": "Herramientas en la mano del operario.",
-      "skills": [
-        {
-          "name": "PWA",
-          "core": true
-        },
-        {
-          "name": "Service Worker",
-          "core": true
-        },
-        {
-          "name": "Terminales RF",
-          "core": true
-        },
-        {
-          "name": "Android",
-          "core": false
-        },
-        {
-          "name": "Java / Kotlin",
-          "core": false
-        },
-        {
-          "name": "Jetpack Compose",
-          "core": false
-        },
-        {
-          "name": "Escaneo Data Matrix / LPN",
-          "core": false
-        },
-        {
-          "name": "Despliegue sin MDM",
-          "core": false
-        }
-      ]
-    },
-    {
-      "name": "Datos & BI",
-      "icon": "chart",
-      "color": "emerald",
-      "wide": false,
-      "description": "Del dato operativo a la decisión, en tiempo real.",
-      "skills": [
-        {
-          "name": "Tableros KPI en tiempo real",
-          "core": true
-        },
-        {
-          "name": "Power BI",
-          "core": true
-        },
-        {
-          "name": "Excel / VBA",
-          "core": true
-        },
-        {
-          "name": "DAX",
-          "core": false
-        },
-        {
-          "name": "Python",
-          "core": false
-        },
-        {
-          "name": "Modelado de datos",
-          "core": false
-        },
-        {
-          "name": "Indicadores operativos",
-          "core": false
-        }
-      ]
-    },
-    {
-      "name": "Web",
-      "icon": "code",
-      "color": "amber",
-      "wide": false,
-      "description": "Interfaces rápidas, claras y responsivas.",
-      "skills": [
-        {
-          "name": "HTML / CSS",
-          "core": true
-        },
-        {
-          "name": "JavaScript",
-          "core": false
-        },
-        {
-          "name": "Bootstrap",
-          "core": false
-        },
-        {
-          "name": "Diseño responsivo",
-          "core": false
-        },
-        {
-          "name": "Landing pages",
-          "core": false
-        }
-      ]
-    },
-    {
-      "name": "Forma de trabajo",
-      "icon": "sparkles",
-      "color": "pink",
-      "wide": true,
-      "description": "Lo que hace que la tecnología funcione en terreno.",
-      "skills": [
-        {
-          "name": "Puente operación ↔ tecnología",
-          "core": true
-        },
-        {
-          "name": "Desarrollo con IA",
-          "core": false
-        },
-        {
-          "name": "Automatización de procesos",
-          "core": true
-        },
-        {
-          "name": "Testing / QA",
-          "core": false
-        },
-        {
-          "name": "Análisis de procesos",
-          "core": false
-        },
-        {
-          "name": "Git / GitHub",
-          "core": false
-        },
-        {
-          "name": "Documentación técnica",
-          "core": false
-        }
-      ]
     }
   ],
   "about": {
@@ -418,6 +152,272 @@
       "text": "PWA para RF conectadas a Oracle WMS (ConsultaOB, CambioClave), API intermedia, tableros KPI en tiempo real y trazabilidad de sesiones RF."
     }
   ],
+  "skillsSection": {
+    "title": "Habilidades Técnicas",
+    "subtitle": "Operación real + tecnología: el cruce donde construyo soluciones."
+  },
+  "skillStats": [
+    {
+      "value": "{años}+",
+      "label": "años en logística y operación"
+    },
+    {
+      "value": "2",
+      "label": "implementaciones de WMS"
+    },
+    {
+      "value": "6",
+      "label": "proyectos en el portafolio"
+    },
+    {
+      "value": "0",
+      "label": "MDM para actualizar las RF"
+    }
+  ],
+  "skillGroups": [
+    {
+      "name": "Logística & WMS",
+      "description": "Dos décadas entendiendo la operación desde adentro.",
+      "icon": "warehouse",
+      "color": "blue",
+      "wide": true,
+      "skills": [
+        {
+          "name": "Oracle WMS Cloud",
+          "core": true
+        },
+        {
+          "name": "Implementación de WMS",
+          "core": true
+        },
+        {
+          "name": "Parametrización WMS",
+          "core": false
+        },
+        {
+          "name": "Procesos de CD y bodega",
+          "core": true
+        },
+        {
+          "name": "Key User / soporte operativo",
+          "core": false
+        },
+        {
+          "name": "Capacitación de usuarios",
+          "core": false
+        },
+        {
+          "name": "Trazabilidad LPN",
+          "core": false
+        },
+        {
+          "name": "Gestión de inventario",
+          "core": false
+        },
+        {
+          "name": "Auditoría y calidad",
+          "core": false
+        },
+        {
+          "name": "Mejora continua",
+          "core": false
+        }
+      ]
+    },
+    {
+      "name": "Integración & Backend",
+      "description": "Conecto el WMS con lo que la operación necesita.",
+      "icon": "plug",
+      "color": "cyan",
+      "wide": false,
+      "skills": [
+        {
+          "name": "APIs REST",
+          "core": true
+        },
+        {
+          "name": "Oracle WMS API (lgfapi v10)",
+          "core": true
+        },
+        {
+          "name": "PHP",
+          "core": true
+        },
+        {
+          "name": "PHP CLI + CRON",
+          "core": false
+        },
+        {
+          "name": "APIs intermedias",
+          "core": false
+        },
+        {
+          "name": "MariaDB",
+          "core": false
+        },
+        {
+          "name": "SQL",
+          "core": false
+        },
+        {
+          "name": "JSON",
+          "core": false
+        },
+        {
+          "name": "Linux",
+          "core": false
+        }
+      ]
+    },
+    {
+      "name": "Móvil & RF",
+      "description": "Herramientas en la mano del operario.",
+      "icon": "smartphone",
+      "color": "violet",
+      "wide": true,
+      "skills": [
+        {
+          "name": "PWA",
+          "core": true
+        },
+        {
+          "name": "Service Worker",
+          "core": true
+        },
+        {
+          "name": "Terminales RF",
+          "core": true
+        },
+        {
+          "name": "Android",
+          "core": false
+        },
+        {
+          "name": "Java / Kotlin",
+          "core": false
+        },
+        {
+          "name": "Jetpack Compose",
+          "core": false
+        },
+        {
+          "name": "Escaneo Data Matrix / LPN",
+          "core": false
+        },
+        {
+          "name": "Despliegue sin MDM",
+          "core": false
+        }
+      ]
+    },
+    {
+      "name": "Datos & BI",
+      "description": "Del dato operativo a la decisión, en tiempo real.",
+      "icon": "chart",
+      "color": "emerald",
+      "wide": false,
+      "skills": [
+        {
+          "name": "Tableros KPI en tiempo real",
+          "core": true
+        },
+        {
+          "name": "Power BI",
+          "core": true
+        },
+        {
+          "name": "Excel / VBA",
+          "core": true
+        },
+        {
+          "name": "DAX",
+          "core": false
+        },
+        {
+          "name": "Python",
+          "core": false
+        },
+        {
+          "name": "Modelado de datos",
+          "core": false
+        },
+        {
+          "name": "Indicadores operativos",
+          "core": false
+        }
+      ]
+    },
+    {
+      "name": "Web",
+      "description": "Interfaces rápidas, claras y responsivas.",
+      "icon": "code",
+      "color": "amber",
+      "wide": false,
+      "skills": [
+        {
+          "name": "HTML / CSS",
+          "core": true
+        },
+        {
+          "name": "JavaScript",
+          "core": false
+        },
+        {
+          "name": "Bootstrap",
+          "core": false
+        },
+        {
+          "name": "Diseño responsivo",
+          "core": false
+        },
+        {
+          "name": "Landing pages",
+          "core": false
+        }
+      ]
+    },
+    {
+      "name": "Forma de trabajo",
+      "description": "Lo que hace que la tecnología funcione en terreno.",
+      "icon": "sparkles",
+      "color": "pink",
+      "wide": true,
+      "skills": [
+        {
+          "name": "Puente operación ↔ tecnología",
+          "core": true
+        },
+        {
+          "name": "Desarrollo con IA",
+          "core": false
+        },
+        {
+          "name": "Automatización de procesos",
+          "core": true
+        },
+        {
+          "name": "Testing / QA",
+          "core": false
+        },
+        {
+          "name": "Análisis de procesos",
+          "core": false
+        },
+        {
+          "name": "Git / GitHub",
+          "core": false
+        },
+        {
+          "name": "Documentación técnica",
+          "core": false
+        }
+      ]
+    }
+  ],
+  "projectsSection": {
+    "title": "Proyectos Destacados",
+    "subtitle": "Donde las ideas se convierten en soluciones funcionales."
+  },
   "credentialsSection": {
     "title": "Formación y recomendaciones",
     "subtitle": "La base formal detrás de la experiencia en terreno."
@@ -428,7 +428,14 @@
       "issuer": "Oracle + Alura Latam",
       "year": "2024",
       "detail": "Formación en backend, APIs y arquitectura de software.",
-      "url": ""
+      "url": "https://media.licdn.com/dms/image/v2/D4E2DAQGVOGJa91CmhQ/profile-treasury-document-images_1280/B4EZk5QBm_IoAY-/1/1757602128003?e=1796860800&v=beta&t=poVrq-DmYJaRlNZPvdMMluYGftkY21567sRho_V-65E"
+    },
+    {
+      "title": "Técnico de Nivel Superior En Programación Computacional",
+      "issuer": "AIEP de la Universidad Andrés Bello",
+      "year": "2008",
+      "detail": "",
+      "url": "https://media.licdn.com/dms/image/v2/D4E2DAQHcR-Plq2DHmg/profile-treasury-document-cover-images_1920/B4EZmCZmliKQBM-/0/1758829375851?e=1796583600&v=beta&t=sznk7hXTf4FKWz14706kG-JaAXaSl9jhFy--oMxjuM0"
     }
   ],
   "testimonials": [],
@@ -455,7 +462,7 @@
     "github": "https://github.com/LuisJaramilloAlvear"
   },
   "footer": {
-    "text": "ANTOL DEV – Luis Jaramillo",
-    "tagline": "Logística real + software que funciona en terreno."
+    "tagline": "Logística real + software que funciona en terreno.",
+    "text": "ANTOL DEV – Luis Jaramillo"
   }
 }
