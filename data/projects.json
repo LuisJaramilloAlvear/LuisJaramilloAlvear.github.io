@@ -1,0 +1,92 @@
+[
+  {
+    "title": "Lector Data Matrix (Android)",
+    "description": "Escaneo de códigos Data Matrix para consulta en tiempo real a WMS, validando productos y fechas de vencimiento de manera rápida y confiable.",
+    "image": "assets/img/LectorData/portada.webp",
+    "technologies": [
+      "Android",
+      "Jetpack Compose",
+      "API REST",
+      "WMS",
+      "SQL",
+      "PHP"
+    ],
+    "demoUrl": "",
+    "images": [
+      "assets/img/LectorData/0.webp",
+      "assets/img/LectorData/1.webp",
+      "assets/img/LectorData/2.webp",
+      "assets/img/LectorData/3.webp",
+      "assets/img/LectorData/4.webp",
+      "assets/img/LectorData/5.webp",
+      "assets/img/LectorData/6.webp",
+      "assets/img/LectorData/7.webp",
+      "assets/img/LectorData/8.webp",
+      "assets/img/LectorData/9.webp",
+      "assets/img/LectorData/10.webp",
+      "assets/img/LectorData/11.webp",
+      "assets/img/LectorData/12.webp",
+      "assets/img/LectorData/13.webp"
+    ],
+    "video": ""
+  },
+  {
+    "title": "Registro de Problemas (Android RF)",
+    "description": "Digitaliza el registro de incidencias directamente desde terminales de radiofrecuencia Android. Permite escanear LPN, seleccionar el tipo de problema y enviar la información en tiempo real a una base de datos central, eliminando papeleo y acelerando la respuesta del equipo de calidad.",
+    "image": "assets/img/RegistroProblemas/portada.webp",
+    "technologies": [
+      "Android",
+      "API REST",
+      "WMS",
+      "SQL",
+      "PHP"
+    ],
+    "demoUrl": "",
+    "images": [
+      "assets/img/RegistroProblemas/1.webp",
+      "assets/img/RegistroProblemas/2.webp",
+      "assets/img/RegistroProblemas/3.webp",
+      "assets/img/RegistroProblemas/4.webp",
+      "assets/img/RegistroProblemas/5.webp",
+      "assets/img/RegistroProblemas/6.webp",
+      "assets/img/RegistroProblemas/7.webp",
+      "assets/img/RegistroProblemas/8.webp",
+      "assets/img/RegistroProblemas/9.webp",
+      "assets/img/RegistroProblemas/10.webp",
+      "assets/img/RegistroProblemas/11.webp",
+      "assets/img/RegistroProblemas/12.webp",
+      "assets/img/RegistroProblemas/13.webp",
+      "assets/img/RegistroProblemas/14.webp",
+      "assets/img/RegistroProblemas/x1.webp",
+      "assets/img/RegistroProblemas/x2.webp",
+      "assets/img/RegistroProblemas/0.webp"
+    ],
+    "video": ""
+  },
+  {
+    "title": "Esto es lo que podría estar haciendo tu página hoy",
+    "description": "Landing page moderna y profesional, diseñada para convertir visitas en clientes. Ideal para negocios que quieren vender más y verse bien desde el primer segundo.",
+    "image": "assets/img/LandinPage/portada.webp",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JS",
+      "Bootstrap"
+    ],
+    "demoUrl": "https://pagina-web-landpage.vercel.app/",
+    "images": [
+      "assets/img/LandinPage/0.webp",
+      "assets/img/LandinPage/1.webp",
+      "assets/img/LandinPage/2.webp",
+      "assets/img/LandinPage/3.webp",
+      "assets/img/LandinPage/4.webp",
+      "assets/img/LandinPage/5.webp",
+      "assets/img/LandinPage/6.webp",
+      "assets/img/LandinPage/7.webp",
+      "assets/img/LandinPage/8.webp",
+      "assets/img/LandinPage/9.webp",
+      "assets/img/LandinPage/10.webp"
+    ],
+    "video": ""
+  }
+]

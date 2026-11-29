@@ -1,0 +1,8 @@
+# Configuración privada (correos)
+config.local.php
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp

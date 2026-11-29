@@ -1,0 +1,93 @@
+{
+  "hero": {
+    "name": "Luis Jaramillo Alvear",
+    "subtitle": "Especialista en Logística & WMS | Desarrollador Full Stack",
+    "tagline": "\"Logístico de corazón, desarrollador de vocación\"",
+    "buttonText": "Explorar Proyectos"
+  },
+  "about": {
+    "title": "Sobre Mí",
+    "subtitle": "Un viaje desde la operación en terreno hasta la creación de soluciones digitales.",
+    "photo": "assets/img/perfil.webp",
+    "name": "Luis Jaramillo Alvear",
+    "role": "Especialista en Logística & WMS | Desarrollador Full Stack",
+    "experienceStartYear": 2006,
+    "text": "Soy especialista en logística y WMS con más de {años} años en operación real. He trabajado en terreno, liderado procesos y hoy desarrollo software enfocado en resolver problemas operativos concretos: validaciones, trazabilidad, automatización y reducción de errores en bodega.\n\nMi diferencial es claro: desarrollo desde la experiencia operativa, no desde la teoría.",
+    "cvFile": "CV.pdf",
+    "cvButtonText": "Descargar CV"
+  },
+  "timeline": [
+    {
+      "period": "2006 – 2018",
+      "title": "Operación Logística y Terreno",
+      "text": "Experiencia directa en operación agrícola y logística, entendiendo procesos reales, tiempos y puntos críticos desde puestos clave de la organización: Logístico de Grandes Cuentas y Encargado de Operaciones de la IX Región, a cargo de 1 centro de distribución y 3 sucursales."
+    },
+    {
+      "period": "2019 – Presente",
+      "title": "Key User WMS",
+      "text": "Puente entre la operación y la tecnología: parametrización, soporte operativo y mejora continua del WMS. Participé en la implementación de un nuevo WMS en la empresa y fui el encargado de capacitar a los usuarios finales, lo que me dio una visión profunda del software, de sus posibilidades y de los puntos críticos del día a día. Aquí nació mi interés por desarrollar software que resuelva problemas operativos concretos."
+    },
+    {
+      "period": "2022 – 2023",
+      "title": "Automatización y Soluciones Internas",
+      "text": "Automatización con VBA, scripts e integración de datos, mientras me formaba de manera autodidacta en desarrollo backend y Android. Con esa base comencé a crear soluciones internas, como una app de registro de problemas operativos que redujo los tiempos de respuesta en terreno y mejoró la trazabilidad y el seguimiento de cada incidencia."
+    },
+    {
+      "period": "Abril 2023",
+      "title": "Implementación de WMS en un 2.º Centro de Distribución",
+      "text": "Consolidamos lo aprendido en la primera implementación y logramos una puesta en marcha exitosa y en tiempo récord, con procesos mejorados y mejor adaptados a la operación real. Volví a liderar la capacitación de usuarios finales, lo que me permitió detectar nuevas oportunidades de mejora y desarrollar soluciones internas para resolverlas."
+    },
+    {
+      "period": "2024",
+      "title": "Programa ONE Oracle – Alura",
+      "text": "Formación formal en backend, APIs y arquitectura de software. Aquí decidí dar el salto definitivo al desarrollo, aplicando lo aprendido en proyectos reales dentro de la empresa y comenzando a compartir mi experiencia a través de este blog técnico."
+    },
+    {
+      "period": "2025 – Presente",
+      "title": "Backend & Android para Operación",
+      "text": "Desarrollo de sistemas backend y apps Android enfocadas en logística, RF, validación y trazabilidad en tiempo real. Entre ellos, la app de registro de problemas operativos para terminales RF y servicios backend que integran el WMS con otras plataformas, como Power BI, para mejorar la toma de decisiones y la visibilidad de los datos operativos."
+    }
+  ],
+  "skillsSection": {
+    "title": "Habilidades Técnicas",
+    "subtitle": "Mi stack tecnológico para fusionar logística y código."
+  },
+  "skills": [
+    { "icon": "📦", "name": "Logística y WMS", "level": 95 },
+    { "icon": "{ }", "name": "PHP", "level": 85 },
+    { "icon": "🤖", "name": "Android (Compose)", "level": 80 },
+    { "icon": "⚡", "name": "APIs REST", "level": 90 },
+    { "icon": "JS", "name": "JavaScript", "level": 75 },
+    { "icon": "</>", "name": "HTML / CSS", "level": 90 },
+    { "icon": "☕", "name": "Java", "level": 70 },
+    { "icon": "📊", "name": "Power BI / DAX", "level": 85 },
+    { "icon": "🐍", "name": "Python", "level": 70 },
+    { "icon": "📈", "name": "Excel / VBA", "level": 95 },
+    { "icon": "🧠", "name": "Desarrollo con IA", "level": 80 },
+    { "icon": "✔", "name": "Testing / QA", "level": 85 }
+  ],
+  "projectsSection": {
+    "title": "Proyectos Destacados",
+    "subtitle": "Donde las ideas se convierten en soluciones funcionales."
+  },
+  "blogSection": {
+    "title": "Blog Técnico",
+    "subtitle": "Experiencia real en logística, WMS y desarrollo."
+  },
+  "contact": {
+    "title": "Contacto",
+    "subtitle": "¿Tienes una idea, proyecto o problema operativo? Hablemos.",
+    "web3formsKey": "83ff647e-a647-4ce5-ae13-8c1002415bcd",
+    "emailSubject": "Nuevo mensaje desde ANTOL DEV",
+    "successTitle": "¡Mensaje enviado!",
+    "successText": "Gracias por contactarme. Te responderé lo antes posible."
+  },
+  "social": {
+    "whatsapp": "56953045038",
+    "whatsappMessage": "Hola Luis, vi tu sitio ANTOL DEV y me gustaría conversar contigo.",
+    "linkedin": "https://www.linkedin.com/in/luis-jaramillo-alvear/"
+  },
+  "footer": {
+    "text": "ANTOL DEV – Luis Jaramillo"
+  }
+}

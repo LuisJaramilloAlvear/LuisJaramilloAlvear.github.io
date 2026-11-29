@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ANTOL DEV – Luis Jaramillo | Logística, WMS y Desarrollo de Software</title>
+  <meta
+    name="description"
+    content="Especialista en logística y WMS con experiencia en terreno. Desarrollo software, apps Android y APIs que resuelven problemas operativos reales en bodega."
+  />
+  <meta name="theme-color" content="#020617" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://luisjaramilloalvear.github.io/" />
+  <meta property="og:url" content="https://luisjaramilloalvear.github.io/" />
+
+  <!-- Vista previa al compartir (LinkedIn, WhatsApp, etc.)
+       og:image necesita la URL completa: se ajusta al publicar -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:site_name" content="ANTOL DEV" />
+  <meta property="og:title" content="ANTOL DEV – Luis Jaramillo Alvear" />
+  <meta property="og:description" content="Logística real + desarrollo de software que resuelve problemas operativos." />
+  <meta property="og:image" content="https://luisjaramilloalvear.github.io/assets/img/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<a href="#contenido" class="skip-link">Saltar al contenido</a>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+  <div class="container">
+    <a href="#inicio" class="logo" aria-label="ANTOL DEV – Inicio">ANTOL<span>DEV</span></a>
+    <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="main-nav" aria-label="Principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#sobre">Sobre mí</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="blog.html">Blog</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<!--
+  El contenido de esta página se edita desde el panel (/admin)
+  y se guarda en data/site.json. Los atributos data-text, data-src, etc.
+  indican qué campo de ese archivo va en cada lugar.
+-->
+<main id="contenido">
+
+<!-- ================= HERO ================= -->
+<section id="inicio" class="hero">
+  <div class="hero-content">
+    <h1 class="hero-title fade-up" data-text="hero.name">Luis Jaramillo Alvear</h1>
+    <p class="hero-subtitle fade-up" data-text="hero.subtitle">Especialista en Logística &amp; WMS | Desarrollador Full Stack</p>
+    <p class="hero-tagline fade-up" data-text="hero.tagline">"Logístico de corazón, desarrollador de vocación"</p>
+    <a href="#proyectos" class="btn-primary fade-up" data-text="hero.buttonText">Explorar Proyectos</a>
+  </div>
+</section>
+
+<!-- ================= SOBRE MI ================= -->
+<section id="sobre" class="about">
+  <h2 class="section-title fade-up" data-text="about.title">Sobre Mí</h2>
+  <p class="section-subtitle fade-up" data-text="about.subtitle"></p>
+
+  <div class="about-grid">
+    <div class="about-profile fade-left">
+      <div class="profile-img">
+        <img src="assets/img/perfil.webp" data-src="about.photo" alt="Foto de perfil" width="208" height="208" />
+      </div>
+
+      <h3 data-text="about.name">Luis Jaramillo Alvear</h3>
+      <span class="profile-role" data-text="about.role"></span>
+
+      <div class="profile-text" data-paragraphs="about.text"></div>
+
+      <a href="CV.pdf" class="btn-primary" data-href="about.cvFile" data-text="about.cvButtonText" download>Descargar CV</a>
+    </div>
+
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<!-- ================= HABILIDADES ================= -->
+<section id="habilidades" class="section">
+  <h2 class="section-title fade-up" data-text="skillsSection.title">Habilidades Técnicas</h2>
+  <p class="section-subtitle fade-up" data-text="skillsSection.subtitle"></p>
+  <div class="skills-grid" id="skills-grid"></div>
+</section>
+
+<!-- ================= PROYECTOS ================= -->
+<section id="proyectos" class="projects-section">
+  <h2 class="section-title fade-up" data-text="projectsSection.title">Proyectos Destacados</h2>
+  <p class="section-subtitle fade-up" data-text="projectsSection.subtitle"></p>
+  <div id="projects-grid" class="projects-grid"></div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section id="contacto" class="contact-section">
+  <h2 class="section-title fade-up" data-text="contact.title">Contacto</h2>
+  <p class="section-subtitle fade-up" data-text="contact.subtitle"></p>
+
+  <div class="contact-card fade-up">
+    <form id="contactForm" class="contact-form-pro" novalidate>
+
+      <div class="field">
+        <input type="text" id="f-nombre" name="nombre" placeholder=" " autocomplete="name" maxlength="100" required />
+        <label for="f-nombre">Nombre</label>
+      </div>
+
+      <div class="field">
+        <input type="email" id="f-email" name="email" placeholder=" " autocomplete="email" maxlength="150" required />
+        <label for="f-email">Correo electrónico</label>
+      </div>
+
+      <div class="field">
+        <textarea id="f-mensaje" name="mensaje" rows="4" placeholder=" " maxlength="3000" required></textarea>
+        <label for="f-mensaje">Tu mensaje</label>
+      </div>
+
+      <!-- Casilla trampa anti-spam: invisible para personas, los bots la marcan.
+           Es casilla (no texto) para que el autocompletado del navegador no la llene. -->
+      <div class="hp-field" aria-hidden="true">
+        <label for="f-botcheck">No marcar</label>
+        <input type="checkbox" id="f-botcheck" name="botcheck" tabindex="-1" />
+      </div>
+
+      <p class="form-status" role="alert" hidden></p>
+
+      <button type="submit" class="btn-primary full">Enviar mensaje</button>
+    </form>
+
+    <div class="contact-success" hidden>
+      <canvas id="confetti" aria-hidden="true"></canvas>
+      <div class="success-card" role="status">
+        <h3 data-text="contact.successTitle">¡Mensaje enviado!</h3>
+        <p data-text="contact.successText">Gracias por contactarme. Te responderé lo antes posible.</p>
+        <button type="button" id="resetForm" class="btn-primary">Enviar otro mensaje</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="contact-alt fade-up">
+    ¿Prefieres algo más directo? Escríbeme por
+    <a href="#" data-whatsapp target="_blank" rel="noopener">WhatsApp</a>
+    o <a href="#" data-href="social.linkedin" target="_blank" rel="noopener">LinkedIn</a>.
+  </p>
+</section>
+
+</main>
+
+<!-- ================= MODAL PROYECTO ================= -->
+<div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="project-title">
+  <div class="modal-content">
+    <button type="button" class="modal-close" aria-label="Cerrar">✕</button>
+
+    <h2 id="project-title"></h2>
+    <p id="project-description"></p>
+    <div class="project-divider"></div>
+
+    <div id="project-techs" class="tech-list"></div>
+
+    <a id="project-link" class="btn-primary project-link" href="#" target="_blank" rel="noopener" hidden>
+      Ver demo ↗
+    </a>
+
+    <div class="carousel" hidden></div>
+  </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <p>© <span id="year">2026</span> <span data-text="footer.text">ANTOL DEV – Luis Jaramillo</span></p>
+
+  <div class="footer-social">
+    <a href="#" data-href="social.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor"
+          d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.2 8.98h4.6V24H.2zM8.98 8.98h4.4v2.06h.06c.62-1.18 2.12-2.42 4.36-2.42 4.66 0 5.52 3.06 5.52 7.04V24h-4.6v-6.68c0-1.6-.04-3.66-2.24-3.66-2.24 0-2.58 1.74-2.58 3.54V24h-4.6z"/>
+      </svg>
+    </a>
+  </div>
+</footer>
+
+<!-- ================= BOTON WHATSAPP ================= -->
+<a href="#" data-whatsapp data-whatsapp-message class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path fill="currentColor"
+      d="M16.04 2.01c-7.73 0-14 6.27-14 14 0 2.47.65 4.88 1.88 7.01L2 30l7.16-1.88A13.94 13.94 0 0016.04 30c7.73 0 14-6.27 14-14s-6.27-13.99-14-13.99zm0 25.46c-2.22 0-4.39-.6-6.28-1.74l-.45-.27-4.25 1.12 1.14-4.14-.29-.43a11.42 11.42 0 01-1.79-6.1c0-6.3 5.13-11.43 11.43-11.43s11.43 5.13 11.43 11.43-5.13 11.43-11.43 11.43z"/>
+  </svg>
+</a>
+
+<script src="js/main.js"></script>
+</body>
+</html>

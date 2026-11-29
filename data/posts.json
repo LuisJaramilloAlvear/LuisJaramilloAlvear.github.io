@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Validación de LPN sin frenar la operación",
+    "date": "2026-02-05",
+    "excerpt": "Cómo validar pallets en WMS sin generar cuellos de botella.",
+    "content": "En operación real, validar un LPN no puede significar detener el flujo. La clave está en validar por eventos y no por bloqueos completos del proceso...",
+    "images": [],
+    "video": "https://www.youtube.com/watch?v=A_kC9QrtBSo"
+  },
+  {
+    "title": "Errores comunes integrando APIs en logística",
+    "date": "2026-01-28",
+    "excerpt": "Los errores más frecuentes al conectar sistemas WMS con APIs externas.",
+    "content": "Uno de los errores más comunes es asumir que la API siempre responderá rápido. En logística real eso no pasa...",
+    "images": [],
+    "video": ""
+  }
+]

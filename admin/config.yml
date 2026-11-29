@@ -1,0 +1,205 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# PANEL DE CONFIGURACIÓN – ANTOL DEV
+# Define qué se puede editar desde /admin y en qué archivo se guarda.
+
+backend:
+  name: github
+  repo: LuisJaramilloAlvear/LuisJaramilloAlvear.github.io
+  branch: main
+
+# Imágenes subidas desde el panel
+media_folder: /assets/img/uploads
+public_folder: /assets/img/uploads
+
+# Las imágenes se convierten a WebP y se achican automáticamente al subirlas
+media_libraries:
+  default:
+    config:
+      max_file_size: 15000000
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1600
+          height: 1600
+
+collections:
+
+  # =====================================================
+  # CONFIGURACIÓN GENERAL (data/site.json)
+  # =====================================================
+  - name: configuracion
+    label: Configuración del sitio
+    files:
+      - name: sitio
+        label: Textos, perfil, habilidades y contacto
+        file: /data/site.json
+        format: json
+        fields:
+
+          - name: hero
+            label: Portada (inicio)
+            widget: object
+            fields:
+              - { name: name, label: Nombre grande, widget: string }
+              - { name: subtitle, label: Subtítulo, widget: string }
+              - { name: tagline, label: Frase, widget: string, required: false }
+              - { name: buttonText, label: Texto del botón, widget: string }
+
+          - name: about
+            label: Sobre mí
+            widget: object
+            fields:
+              - { name: title, label: Título de la sección, widget: string }
+              - { name: subtitle, label: Bajada, widget: string, required: false }
+              - { name: photo, label: Foto de perfil, widget: image, hint: "Idealmente cuadrada." }
+              - { name: name, label: Nombre, widget: string }
+              - { name: role, label: Cargo / rol, widget: string }
+              - name: experienceStartYear
+                label: Año en que comenzó tu experiencia
+                widget: number
+                value_type: int
+                hint: "Se usa para calcular automáticamente los años de experiencia."
+              - name: text
+                label: Presentación
+                widget: text
+                hint: "Escribe {años} y se reemplaza por los años de experiencia calculados. Deja una línea en blanco para separar párrafos."
+              - { name: cvFile, label: Archivo CV (PDF), widget: file }
+              - { name: cvButtonText, label: Texto del botón CV, widget: string }
+
+          - name: timeline
+            label: Trayectoria (línea de tiempo)
+            label_singular: Hito
+            widget: list
+            collapsed: true
+            summary: "{{period}} · {{title}}"
+            fields:
+              - { name: period, label: Período, widget: string, hint: "Ej: 2019 – Presente" }
+              - { name: title, label: Título, widget: string }
+              - { name: text, label: Descripción, widget: text }
+
+          - name: skillsSection
+            label: Habilidades – encabezado
+            widget: object
+            fields:
+              - { name: title, label: Título, widget: string }
+              - { name: subtitle, label: Bajada, widget: string, required: false }
+
+          - name: skills
+            label: Habilidades
+            label_singular: Habilidad
+            widget: list
+            collapsed: true
+            summary: "{{icon}} {{name}} – {{level}}%"
+            fields:
+              - { name: icon, label: Ícono (emoji o texto corto), widget: string }
+              - { name: name, label: Nombre, widget: string }
+              - { name: level, label: Nivel (0 a 100), widget: number, value_type: int, min: 0, max: 100 }
+
+          - name: projectsSection
+            label: Proyectos – encabezado
+            widget: object
+            fields:
+              - { name: title, label: Título, widget: string }
+              - { name: subtitle, label: Bajada, widget: string, required: false }
+
+          - name: blogSection
+            label: Blog – encabezado
+            widget: object
+            fields:
+              - { name: title, label: Título, widget: string }
+              - { name: subtitle, label: Bajada, widget: string, required: false }
+
+          - name: contact
+            label: Contacto y formulario
+            widget: object
+            fields:
+              - { name: title, label: Título, widget: string }
+              - { name: subtitle, label: Bajada, widget: string, required: false }
+              - name: web3formsKey
+                label: Clave de Web3Forms
+                widget: string
+                required: false
+                hint: "Clave (Access Key) que te envía web3forms.com a tu correo. Con ella, los mensajes del formulario llegan a ese correo. Si la dejas vacía se usa enviar.php (requiere servidor con PHP)."
+              - { name: emailSubject, label: Asunto del correo que recibes, widget: string }
+              - { name: successTitle, label: Título del mensaje de éxito, widget: string }
+              - { name: successText, label: Texto del mensaje de éxito, widget: string }
+
+          - name: social
+            label: Redes y WhatsApp
+            widget: object
+            fields:
+              - { name: whatsapp, label: Número de WhatsApp, widget: string, hint: "Con código de país, solo números. Ej: 56912345678", required: false }
+              - { name: whatsappMessage, label: Mensaje inicial de WhatsApp, widget: string, required: false }
+              - { name: linkedin, label: URL de LinkedIn, widget: string, required: false }
+
+          - name: footer
+            label: Pie de página
+            widget: object
+            fields:
+              - { name: text, label: Texto (después del ©año), widget: string }
+
+  # =====================================================
+  # PROYECTOS (data/projects.json)
+  # =====================================================
+  - name: proyectos
+    label: Proyectos
+    label_singular: Proyecto
+    file: /data/projects.json
+    format: json
+    identifier_field: title
+    fields:
+      - { name: title, label: Título, widget: string }
+      - { name: description, label: Descripción, widget: text }
+      - { name: image, label: Imagen de portada, widget: image }
+      - name: technologies
+        label: Tecnologías
+        widget: list
+        required: false
+      - name: demoUrl
+        label: Link a demo o sitio (opcional)
+        widget: string
+        required: false
+        hint: "Si lo completas aparece el botón «Ver demo»."
+      - name: images
+        label: Galería de imágenes
+        widget: list
+        required: false
+        field: { name: src, label: Imagen, widget: image }
+      - name: video
+        label: Video de YouTube (opcional)
+        widget: string
+        required: false
+        hint: "Pega el link normal de YouTube."
+
+  # =====================================================
+  # BLOG (data/posts.json)
+  # =====================================================
+  - name: blog
+    label: Blog
+    label_singular: Publicación
+    file: /data/posts.json
+    format: json
+    identifier_field: title
+    fields:
+      - { name: title, label: Título, widget: string }
+      - name: date
+        label: Fecha
+        widget: datetime
+        time_format: false
+        date_format: "YYYY-MM-DD"
+        format: "YYYY-MM-DD"
+      - { name: draft, label: Borrador (no se muestra en el sitio), widget: boolean, default: false, required: false }
+      - { name: excerpt, label: Resumen (se ve en la tarjeta), widget: text }
+      - { name: content, label: Contenido, widget: markdown }
+      - name: images
+        label: Imágenes
+        widget: list
+        required: false
+        field: { name: src, label: Imagen, widget: image }
+      - name: video
+        label: Video de YouTube (opcional)
+        widget: string
+        required: false
+        hint: "Pega el link normal de YouTube."

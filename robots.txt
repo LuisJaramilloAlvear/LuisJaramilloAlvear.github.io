@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /enviar.php
+
+Sitemap: https://luisjaramilloalvear.github.io/sitemap.xml
